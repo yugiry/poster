@@ -1,5 +1,6 @@
 #include "object.h"
 #include "function.h"
+#include <cmath>
 
 CObject::CObject(int _type)
 {
@@ -83,7 +84,19 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 		if (CheckHitKey(KEY_INPUT_I))angle++;
 		if (CheckHitKey(KEY_INPUT_U))angle--;
 
-		angle += angular_velocity;
+		if (angular_velocity != 0)
+		{
+			if (angular_velocity > 0)
+				angular_velocity-=2;
+			else if (angular_velocity < 0)
+				angular_velocity+=2;
+		}
+		const float angularDamping = 0.1f; // 1•b‚ ‚½‚è‚ÌŒ¸Š‚Ì‹­‚³
+
+		angle += angular_velocity;//Šp“x‘‰Á
+		angular_velocity *= std::exp(-angularDamping);//‚ä‚Á‚­‚èŒ¸Š‚³‚¹‚é
+		if (std::fabs(angular_velocity) < 0.01f)//”ÍˆÍ“à‚È‚ç0‚Æ‚·‚é
+			angular_velocity = 0.0f;
 		//À•WXVˆ—
 		UpDateVertexPosition_Screen(this);
 		/* {
@@ -163,7 +176,6 @@ void CObject::Draw()
 		DrawLine(tri[i].vertex[1].x, tri[i].vertex[1].y, tri[i].vertex[2].x, tri[i].vertex[2].y, 0xffffff, true);
 		DrawLine(tri[i].vertex[2].x, tri[i].vertex[2].y, tri[i].vertex[0].x, tri[i].vertex[0].y, 0xffffff, true);
 	}
-
 	switch ((int)ImgWidth)
 	{
 	case 100:

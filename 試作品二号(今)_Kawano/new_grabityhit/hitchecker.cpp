@@ -53,26 +53,6 @@ int HitChecker::CheckerUpdate(const ObjList& base)
 void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 {
 	//_polyの三角形と_wallの三角形を調べる(頂点ごとの処理を省き、辺同士の交差を求める)
-	if(angle_set_timer > 0)
-	angle_set_timer--;
-	if (angle_power != 0)
-	{
-		_poly->angle += angle_power;
-		if (angle_power > 0)
-		{
-			angle_power -= 1.5f;
-			_poly->pos.x += _poly->vec.y * 2;
-		}
-		else if (angle_power < 0)
-		{
-			angle_power += 1.5f;
-			_poly->pos.x -= _poly->vec.y * 2;
-		}
-			
-		if (angle_power < 1.0f && angle_power > -1.0f)
-			angle_power = 0;
-	}
-
 
 	//_polyのポリゴン数
 	for (int polygon1 = 0; polygon1 < _poly->tri.size(); polygon1++)
@@ -233,35 +213,6 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 				contact.y += _poly->tri[polygon1].vertex[i].y;
 			}
 			float vn = _poly->vec.x * axis_result.x + _poly->vec.y * axis_result.y;
-
-			if (vn < 0.0f && _poly->inertia > 0.000001f)
-			{
-
-				//float dist = _poly->tri[polygon1].vertex[1].y - _poly->tri[polygon1].vertex[2].y;
-
-				//if (_poly->vec.y > 10.0f && angle_set_timer <= 0)
-				//{
-
-				//	if (dist > 10.0f && dist < 298.0f)
-				//	{
-				//		if (_poly->tri[polygon1].vertex[0].x > _wall->tri[polygon2].vertex[0].x)
-				//		{
-				//			angle_power = 20.0f;
-				//			angle_set_timer = ANGLE_MAX_TIMER;
-				//		}
-				//		else
-				//		{
-				//			angle_power = -20.0f;
-				//			angle_set_timer = ANGLE_MAX_TIMER;
-				//		}
-				//	}
-				//	else if (dist < -10.0f && dist > -298.0f)
-				//	{
-				//		angle_power = -20.0f;
-				//		angle_set_timer = ANGLE_MAX_TIMER;
-				//	}
-				//}
-			}
 
 			//壁に向かっている速度だけ反射させる
 			float vec_refrection =
