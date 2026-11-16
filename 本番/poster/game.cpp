@@ -14,6 +14,8 @@
 #include "incinerator.h"
 #include "pressmachine.h"
 
+#include "score_bar.h"
+
 //コンストラクタ
 CGame::CGame(CManager* p) :CScene(p) {
 	//アーム生成
@@ -52,6 +54,11 @@ CGame::CGame(CManager* p) :CScene(p) {
 	base.emplace_back((unique_ptr<BaseVector>)new CIncinerator());
 	////プレス機を生成
 	//base.emplace_back((unique_ptr<BaseVector>)new CPressmachine());
+
+
+	//UIのゲージを生成
+	base.emplace_back((unique_ptr<BaseVector>)new CScore_Bar({ 1000,250 }));
+
 }
 
 //更新処理

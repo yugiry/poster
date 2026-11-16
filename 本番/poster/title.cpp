@@ -4,6 +4,8 @@
 #include "game.h"
 #include "function.h"
 
+int G_SCORE = 0;
+
 //コンストラクタ
 CTitle::CTitle(CManager* p) :CScene(p) {
 	image = LoadGraph("image\\title.png");

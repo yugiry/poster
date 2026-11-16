@@ -39,6 +39,12 @@
     <Filter Include="ソース ファイル\オブジェクト\仕分け機械">
       <UniqueIdentifier>{9076140a-fb5a-4ad5-be85-c4c87a5f34cc}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ヘッダー ファイル\UI">
+      <UniqueIdentifier>{499a3382-e9c0-4191-9061-83a0c85db25c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\オブジェクト\UI">
+      <UniqueIdentifier>{3988a8a8-1949-4e9e-a5e3-f3ceb517196f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="main.h">
@@ -110,6 +116,9 @@
     <ClInclude Include="result.h">
       <Filter>ヘッダー ファイル\シーン</Filter>
     </ClInclude>
+    <ClInclude Include="score_bar.h">
+      <Filter>ヘッダー ファイル\UI</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -165,6 +174,9 @@
     </ClCompile>
     <ClCompile Include="result.cpp">
       <Filter>ソース ファイル\シーン</Filter>
+    </ClCompile>
+    <ClCompile Include="score_bar.cpp">
+      <Filter>ソース ファイル\オブジェクト\UI</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

@@ -160,6 +160,7 @@
     <ClInclude Include="CCamera.h" />
     <ClInclude Include="2D_function.h" />
     <ClInclude Include="function.h" />
+    <ClInclude Include="score_bar.h" />
     <ClInclude Include="game.h" />
     <ClInclude Include="hitobj.h" />
     <ClInclude Include="incinerator.h" />
@@ -184,6 +185,7 @@
     <ClCompile Include="crane.cpp" />
     <ClCompile Include="CCamera.cpp" />
     <ClCompile Include="2D_function.cpp" />
+    <ClCompile Include="score_bar.cpp" />
     <ClCompile Include="game.cpp" />
     <ClCompile Include="hitobj.cpp" />
     <ClCompile Include="incinerator.cpp" />

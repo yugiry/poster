@@ -20,6 +20,10 @@ constexpr auto WINDOW_HEIGHT = 800;	//縦幅
 constexpr auto GAME_WIDTH = 850;
 constexpr auto GAME_HEIGHT = 600;
 
+//グローバル変数
+extern int G_SCORE;//グローバルスコア
+
+
 //2D用
  struct Point {
 	float x, y;
