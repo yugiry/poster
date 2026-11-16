@@ -43,11 +43,11 @@ CGame::CGame(CManager* p) :CScene(p) {
 	//base.emplace_back((unique_ptr<BaseVector>)new CPaper(pos));
 	pos.x = WINDOW_WIDTH / 2 - 200;
 	base.emplace_back((unique_ptr<BaseVector>)new CCan(pos));
-	pos.x += 30;
+	pos.x += 32;
 	base.emplace_back((unique_ptr<BaseVector>)new CCan(pos));
-	pos.x += 30;
+	pos.x += 32;
 	base.emplace_back((unique_ptr<BaseVector>)new CCan(pos));
-	pos.x += 30;
+	pos.x += 32;
 	base.emplace_back((unique_ptr<BaseVector>)new CCan(pos));
 
 	//èƒãpòFÇÃâäÇê∂ê¨
@@ -68,10 +68,10 @@ int CGame::Update(){
 		switch (base[i]->Action(base))
 		{
 		case 1://ê≥ÇµÇ¢
-			SCORE++;
+			G_SCORE+= 50;
 			break;
 		case 2://ä‘à·Ç¢
-			SCORE--;
+			G_SCORE-= 50;
 			break;
 		}
 
@@ -112,7 +112,7 @@ void CGame::Draw()
 		if(base[i]->FLAG) base[i]->Draw();
 
 	//ÉXÉRÉAÇÃï\é¶
-	DrawBox(900, 500, 950, 500 - SCORE * 50, GetColor(0, 255, 0), true);
+	//DrawBox(900, 500, 950, 500 - SCORE * 50, GetColor(0, 255, 0), true);
 }
 
 CGame::~CGame()

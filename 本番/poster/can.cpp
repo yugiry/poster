@@ -56,4 +56,5 @@ int CCan::Action(vector<unique_ptr<BaseVector>>& base)
 void CCan::Draw()
 {
 	DrawRectRotaGraph(dpos.x, dpos.y,CutX,CutY,ImgWidth,ImgHeight,1, RADIAN(0), img, true);
+
 }

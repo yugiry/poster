@@ -10,6 +10,5 @@ public:
 	void Draw();
 
 	Point dpos{ 0,0 };
-
 	float g{ 0.5f };
 };

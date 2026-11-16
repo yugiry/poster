@@ -51,6 +51,7 @@ int CHitobj::Action(vector<unique_ptr<BaseVector>>& base)
 					{
 						(*i)->vec = vec;
 						(*i)->vec.y -= g;
+						
 					}
 				}
 				else if ((*i)->radius > 0)

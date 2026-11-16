@@ -11,13 +11,13 @@ public:
 private:
 
 	const int m_void{ 40 };
-	const int m_gaige_width{ 30 };
-	const int m_gaige_height{ 300 };
+	const int m_gauge_width{ 30 };
+	const int m_gauge_height{ 300 };
 
 	const float m_max_gaige{1.0f};
-	const float m_gaige_point{0.5f};
+	const float m_gauge_point{0.5f};
 
-	float m_gaige_percent = m_gaige_percent;
+	float m_gauge_percent = m_gauge_percent;
 	int m_gaige_size;
 	int m_image_wither_tree{-1};
 	int m_image_lived_tree{-1};

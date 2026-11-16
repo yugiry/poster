@@ -11,7 +11,6 @@ CCrane::CCrane()
 	//アームの初期位置
 	pos.x = 0;
 	pos.y = 20;
-
 	//アームの画像サイズ
 	ImgWidth = 64;
 	ImgHeight = 48;

@@ -30,6 +30,7 @@ public:
 	virtual ~BaseVector() {};
 };
 
+
 //オブジェクトのソートクラス
 class sort
 {
