@@ -94,9 +94,34 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 		const float angularDamping = 0.1f; // 1秒あたりの減衰の強さ
 
 		angle += angular_velocity;//角度増加
+		angle_base += angular_velocity;
+		//角度を0から360の範囲に設定
+		if (angle < 0)
+			angle = 360;
+		else if (angle > 360)
+			angle = 0;
+
 		angular_velocity *= std::exp(-angularDamping);//ゆっくり減衰させる
 		if (std::fabs(angular_velocity) < 0.01f)//範囲内なら0とする
 			angular_velocity = 0.0f;
+
+		//停止時の回転挙動を設定する
+		if (vec.y < 1.0f && vec.y > -1.0f)
+		{
+			int a = (int)angle % 180;//余りを算出し挙動を設定
+			if (a == 0 || a == 90 || a == 180)//角度が象限ごとの境界ならスキップ
+			{
+				angular_velocity = 0.0f;
+				return 0;
+			}
+			//角度的に負の方に傾く時
+			if (a > 0 && a < 45 || a > 90 && a < 135)
+				angle--;
+			//角度的に正の方に傾くとき
+			else if (a >= 45 && a < 90 || a >= 135 && a <= 179)
+				angle++;
+		}
+
 		//座標更新処理
 		UpDateVertexPosition_Screen(this);
 		/* {

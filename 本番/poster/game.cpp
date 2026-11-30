@@ -59,6 +59,11 @@ CGame::CGame(CManager* p) :CScene(p) {
 	//UIのゲージを生成
 	base.emplace_back((unique_ptr<BaseVector>)new CScore_Bar({ 1000,250 }));
 
+
+	//初期化処理
+	G_SCORE = 0;//スコア初期化
+
+
 }
 
 //更新処理

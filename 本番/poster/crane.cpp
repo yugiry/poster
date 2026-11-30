@@ -14,7 +14,7 @@ CCrane::CCrane()
 	//アームの画像サイズ
 	ImgWidth = 64;
 	ImgHeight = 48;
-
+	img = LoadGraph("image\\Crane.png");
 	arm_state = CLOSE;
 
 	//ボタンが押されているか判定の初期化
@@ -238,7 +238,7 @@ int CCrane::Action(vector<unique_ptr<BaseVector>>& base)
 void CCrane::Draw()
 {
 	DrawBox(pos.x, pos.y, pos.x + ImgWidth, pos.y + ImgHeight, GetColor(255, 0, 0), true);
-
+	DrawGraph(pos.x, pos.y, img, true);
 	Larm->Draw();
 	Rarm->Draw();
 }

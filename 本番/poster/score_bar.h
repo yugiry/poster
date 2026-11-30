@@ -18,7 +18,9 @@ private:
 	const float m_gauge_point{0.5f};
 
 	float m_gauge_percent = m_gauge_percent;
-	int m_gaige_size;
-	int m_image_wither_tree{-1};
-	int m_image_lived_tree{-1};
+
+	int m_gauge_size;//ゲージの大きさ
+	int m_image_wither_tree{-1};//枯れた木
+	int m_image_lived_tree{-1};//木
+	int m_color_value[3]{0};//ゲージの色保持変数
 };

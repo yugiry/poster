@@ -266,9 +266,21 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 						_poly->vec.x += impulse.x * invMass;
 						_poly->vec.y += impulse.y * invMass;
 
-						// 接触点が重心からずれていると角速度が生まれる
-						_poly->angular_velocity +=
-							(r.x * impulse.y - r.y * impulse.x) * invInertia;
+						if ((int)_poly->angle % 90 != 0)
+						{
+							// 接触点が重心からずれていると角速度が生まれる
+							_poly->angular_velocity =
+								(r.x * impulse.y - r.y * impulse.x) * invInertia;
+						}
+
+						Vector va = Sub_Point_Point(_wall->tri[polygon2].vertex[1], _wall->tri[polygon2].vertex[2]);
+						va.x /= 2; va.y /= 2;
+
+						//ポリゴンの辺の中点を設定
+						Point pa;
+						pa.x = _wall->tri[polygon1].vertex[1].x + va.x;
+						pa.y = _wall->tri[polygon1].vertex[1].y + va.y;
+
 					}
 				}
 			}

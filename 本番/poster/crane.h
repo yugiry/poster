@@ -13,7 +13,7 @@ public:
 
 	//アームが閉じるまでの時間
 	int GRAP_TIME = 30;
-
+	int img{-1};
 	bool arm_down{ false };		//アームが下がっているか
 
 	//アームの開閉

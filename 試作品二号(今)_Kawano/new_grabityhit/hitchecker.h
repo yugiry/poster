@@ -33,7 +33,6 @@ public:
 	float angle_set_timer = ANGLE_MAX_TIMER;
 	Point contact{0,0};//回転用の接触点
 	Vector normal{ 0,0 };//カベから物体への法線ベクトル
-
 #pragma endregion
 
 

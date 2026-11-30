@@ -10,4 +10,7 @@ public:
 	void Draw();
 
 	bool can{ false };
+
+private:
+	float angle_base{0};//-90‚©‚ç90‚Ì”ÍˆÍ‚ğæ“¾‚·‚é•Ï”
 };
