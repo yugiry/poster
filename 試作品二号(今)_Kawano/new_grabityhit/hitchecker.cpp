@@ -173,7 +173,13 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 			if (!collision)
 			{
 				continue;
+				_poly->isHit = false;
 			}
+
+			//当たっていた場合以下の処理を実行
+
+			//当たっていたフラグを設定する
+			_poly->isHit = true;
 
 			//poly,wallの中心を求める
 			//それぞれの頂点位置を加算してそれを3で割り各ポリゴンの中点を計算
@@ -219,10 +225,12 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 				_poly->vec.x * axis_result.x +
 				_poly->vec.y * axis_result.y;
 
+			//反射が-の時
 			if (vec_refrection < 0.0f)
 			{
 
 				//近似してその差を計算
+				//接触点から物体の中心点までの距離
 				Vector r{ contact.x - _poly->pos.x,
 						contact.y - _poly->pos.y };
 
@@ -237,6 +245,8 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 				_poly->vec.y -=
 					(1.0f + _poly->rc) * vec_refrection * axis_result.y;
 
+
+				//速度方向
 				const float velocityAlongNormal =
 					contact_velocity.x * normal.x +
 					contact_velocity.y * normal.y;
@@ -244,9 +254,13 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 				// 壁に向かっている時だけ衝突の力積を与える
 				if (velocityAlongNormal < 0.0f)
 				{
-					const float invMass = _poly->inv_mass;
+					//物体の質量を設定
+					const float invMass = _poly->mass;
+					//逆慣性モーメント設定
 					const float invInertia = _poly->inv_inertia;
-
+					//慣性モーメント設定
+					const float Inertia = _poly->inertia;
+					//rのの外積を計算
 					const float rCrossN = r.x * normal.y - r.y * normal.x;
 
 					const float denominator =
@@ -258,29 +272,20 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 						const float impulseMagnitude =
 							-(1.0f + _poly->rc) * velocityAlongNormal / denominator;
 
+						//反発する方向を設定
 						const Vector impulse{
 							normal.x * impulseMagnitude,
 							normal.y * impulseMagnitude
 						};
-
-						_poly->vec.x += impulse.x * invMass;
-						_poly->vec.y += impulse.y * invMass;
-
-						if ((int)_poly->angle % 90 != 0)
+						//角度をポリゴンの数で割った数が現在の角度からの数とのあまりが0の時
+						if ((int)_poly->angle % 360/_poly->tri.size() != 0)
 						{
-							// 接触点が重心からずれていると角速度が生まれる
 							_poly->angular_velocity =
 								(r.x * impulse.y - r.y * impulse.x) * invInertia;
+							
+							//トルク(回転量)の計算（慣性モーメント×物体の角速度×物体の質量）
+							_poly->tork = Inertia * _poly->angular_velocity * invMass;
 						}
-
-						Vector va = Sub_Point_Point(_wall->tri[polygon2].vertex[1], _wall->tri[polygon2].vertex[2]);
-						va.x /= 2; va.y /= 2;
-
-						//ポリゴンの辺の中点を設定
-						Point pa;
-						pa.x = _wall->tri[polygon1].vertex[1].x + va.x;
-						pa.y = _wall->tri[polygon1].vertex[1].y + va.y;
-
 					}
 				}
 			}
@@ -289,9 +294,11 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 			return;
 		}
 	}
+	DrawFormatString(0, 60, 0xffffff, "Angle : %f", _poly->angle);//角度表示
+	DrawFormatString(0, 80, 0xffffff, "Angle_v : %f", _poly->angular_velocity);//角速度表示
+	DrawFormatString(0, 100, 0xffffff, "Tork : %f", _poly->tork);//トルク量表示
+
 }
-
-
 
 //多角形と壁の当たり判定処理
 void HitChecker::HitCheck_PW(BaseVector* _poly, BaseVector* _wall)

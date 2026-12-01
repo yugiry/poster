@@ -32,7 +32,7 @@ CObject::CObject(int _type)
 
 	angle = 0;
 	rc = 0.5f;
-	inv_mass = 1.0f;
+	mass = 1.0f;
 	vertex_num = 4;
 
 	//’¸“_‚Ì‰Šú‰»
@@ -74,7 +74,7 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 	if (can)
 	{
 		vec.x = 0.0f; 
-		vec.y += g * inv_mass;//d—Í~¿—Ê
+		vec.y += g * mass;//d—Í~¿—Ê
 
 		if (CheckHitKey(KEY_INPUT_W))vec.y = -5.0f;
 		if (CheckHitKey(KEY_INPUT_S))vec.y = 5.0f;
@@ -83,6 +83,8 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 
 		if (CheckHitKey(KEY_INPUT_I))angle++;
 		if (CheckHitKey(KEY_INPUT_U))angle--;
+
+		angle += tork*3;
 
 		if (angular_velocity != 0)
 		{
@@ -93,17 +95,16 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 		}
 		const float angularDamping = 0.1f; // 1•b‚ ‚½‚è‚ÌŒ¸Š‚Ì‹­‚³
 
-		angle += angular_velocity;//Šp“x‘‰Á
-		angle_base += angular_velocity;
 		//Šp“x‚ğ0‚©‚ç360‚Ì”ÍˆÍ‚Éİ’è
 		if (angle < 0)
-			angle = 360;
+			angle = 360 + angle;
 		else if (angle > 360)
-			angle = 0;
+			angle = angle - 360;
 
 		angular_velocity *= std::exp(-angularDamping);//‚ä‚Á‚­‚èŒ¸Š‚³‚¹‚é
-		if (std::fabs(angular_velocity) < 0.01f)//”ÍˆÍ“à‚È‚ç0‚Æ‚·‚é
-			angular_velocity = 0.0f;
+		tork *= std::exp(-angularDamping);//‚ä‚Á‚­‚èŒ¸Š‚³‚¹‚é
+		if (std::fabs(tork) < 0.01f)//”ÍˆÍ“à‚È‚ç0‚Æ‚·‚é
+			tork = 0.0f;
 
 		//’â~‚Ì‰ñ“]‹““®‚ğİ’è‚·‚é
 		if (vec.y < 1.0f && vec.y > -1.0f)
@@ -121,6 +122,7 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 			else if (a >= 45 && a < 90 || a >= 135 && a <= 179)
 				angle++;
 		}
+
 
 		//À•WXVˆ—
 		UpDateVertexPosition_Screen(this);
