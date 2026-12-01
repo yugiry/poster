@@ -84,7 +84,6 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 		if (CheckHitKey(KEY_INPUT_I))angle++;
 		if (CheckHitKey(KEY_INPUT_U))angle--;
 
-		angle += tork*3;
 
 		if (angular_velocity != 0)
 		{
@@ -93,7 +92,7 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 			else if (angular_velocity < 0)
 				angular_velocity+=2;
 		}
-		const float angularDamping = 0.1f; // 1•b‚ ‚½‚è‚ÌŒ¸Š‚Ì‹­‚³
+		const float angularDamping = rc; // 1•b‚ ‚½‚è‚ÌŒ¸Š‚Ì‹­‚³
 
 		//Šp“x‚ð0‚©‚ç360‚Ì”ÍˆÍ‚ÉÝ’è
 		if (angle < 0)
@@ -102,7 +101,8 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 			angle = angle - 360;
 
 		angular_velocity *= std::exp(-angularDamping);//‚ä‚Á‚­‚èŒ¸Š‚³‚¹‚é
-		tork *= std::exp(-angularDamping);//‚ä‚Á‚­‚èŒ¸Š‚³‚¹‚é
+		tork *= std::exp(-angularDamping/25);//‚ä‚Á‚­‚èŒ¸Š‚³‚¹‚é
+		angle += tork * 2;
 		if (std::fabs(tork) < 0.01f)//”ÍˆÍ“à‚È‚ç0‚Æ‚·‚é
 			tork = 0.0f;
 

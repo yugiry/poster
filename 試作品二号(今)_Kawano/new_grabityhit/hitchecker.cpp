@@ -54,10 +54,14 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 {
 	//_polyの三角形と_wallの三角形を調べる(頂点ごとの処理を省き、辺同士の交差を求める)
 
+	DrawFormatString(0, 60, 0xffffff, "Angle : %f", _poly->angle);//角度表示
+	DrawFormatString(0, 80, 0xffffff, "Angle_v : %f", _poly->angular_velocity);//角速度表示
+	DrawFormatString(0, 100, 0xffffff, "Tork : %f", _poly->tork);//トルク量表示
+
+
 	//_polyのポリゴン数
 	for (int polygon1 = 0; polygon1 < _poly->tri.size(); polygon1++)
 	{
-
 		//_wallのポリゴン数
 		for (int polygon2 = 0; polygon2 < _wall->tri.size(); polygon2++)
 		{
@@ -156,7 +160,6 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 						//接触点から最も近い点を特定
 						contact = _poly->tri[polygon1].vertex[edge];
 					}
-
 
 					// 押し戻しが最小になる場所を更新
 					if (overlap < min_overlap)
@@ -289,15 +292,52 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 					}
 				}
 			}
-
 			UpDateVertexPosition_Object(_poly, pushback);
 			return;
 		}
 	}
-	DrawFormatString(0, 60, 0xffffff, "Angle : %f", _poly->angle);//角度表示
-	DrawFormatString(0, 80, 0xffffff, "Angle_v : %f", _poly->angular_velocity);//角速度表示
-	DrawFormatString(0, 100, 0xffffff, "Tork : %f", _poly->tork);//トルク量表示
 
+	////角度にトルク量を加算
+	//_poly->angle += _poly->tork * 3;
+
+	////角速度が0ではないとき
+	//if (_poly->angular_velocity != 0)
+	//{
+	//	//角速度を0に近づける
+	//	if (_poly->angular_velocity > 0)
+	//		_poly->angular_velocity -= 2;
+	//	else if (_poly->angular_velocity < 0)
+	//		_poly->angular_velocity += 2;
+	//}
+	//const float angularDamping = _poly->rc; // 1秒あたりの減衰の強さ
+
+	////角度を0から360の範囲に設定
+	//if (_poly->angle < 0)
+	//	_poly->angle = 360 + _poly->angle;
+	//else if (_poly->angle > 360)
+	//	_poly->angle = _poly->angle - 360;
+
+	//_poly->angular_velocity *= std::exp(-angularDamping);//ゆっくり減衰させる
+	//_poly->tork *= std::exp(-angularDamping);//ゆっくり減衰させる
+	//if (std::fabs(_poly->tork) < 0.01f)//範囲内なら0とする
+	//	_poly->tork = 0.0f;
+
+	////停止時の回転挙動を設定する
+	//if (_poly->vec.y < 1.0f && _poly->vec.y > -1.0f)
+	//{
+	//	int a = (int)_poly->angle % 180;//余りを算出し挙動を設定
+	//	if (a == 0 || a == 90 || a == 180)//角度が象限ごとの境界ならスキップ
+	//	{
+	//		_poly->angular_velocity = 0.0f;
+	//		return;
+	//	}
+	//	//角度的に負の方に傾く時
+	//	if (a > 0 && a < 45 || a > 90 && a < 135)
+	//		_poly->angle--;
+	//	//角度的に正の方に傾くとき
+	//	else if (a >= 45 && a < 90 || a >= 135 && a <= 179)
+	//		_poly->angle++;
+	//}
 }
 
 //多角形と壁の当たり判定処理
