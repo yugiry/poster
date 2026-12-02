@@ -59,7 +59,7 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 	DrawFormatString(0, 100, 0xffffff, "Angle_add_v : %f", _poly->angular_add_velocity);//トルク量表示
 	DrawFormatString(0, 120, 0xffffff, "Tork : %f", _poly->tork);//トルク量表示
 
-	
+	DrawCircle(contact.x, contact.y, 6, 0x00ff00, true);
 
 	//_polyのポリゴン数
 	for (int polygon1 = 0; polygon1 < _poly->tri.size(); polygon1++)
@@ -228,10 +228,6 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 			//反射が-の時
 			if (vec_refrection < 0.0f)
 			{
-
-				
-
-
 				//近似してその差を計算
 				//接触点から物体の中心点までの距離
 				Vector r{ contact.x - _poly->pos.x,
@@ -290,7 +286,9 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 							//トルク(回転量)の計算（慣性モーメント×物体の）
 							_poly->tork = _poly->inertia * _poly->angular_velocity * _poly->mass;
 
-
+							
+							if (old_contact.x < _poly->tri[polygon1].vertex[2].x)
+								_poly->tork = -_poly->tork;
 						}
 						//各加速度をトルクの量/抵抗で計算
 						_poly->angular_add_velocity = ( - _poly->tork / _poly->inv_inertia) / 3;
