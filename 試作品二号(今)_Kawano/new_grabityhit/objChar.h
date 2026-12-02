@@ -42,6 +42,7 @@ public:
 	float g{ 0.98f };//重力加速度
 	float mass{ 1.0f };//物体の質量
 	float angular_velocity{ 0.0f };//角速度
+	float angular_add_velocity{ 0.0f };//角加速度
 	float inertia{ 1.0f };//慣性モーメント
 	float inv_inertia{ 0.01f };//逆慣性モーメント
 	float rc{ 0 };//反発係数(0.0f ～ 1.0f)

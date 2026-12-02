@@ -56,8 +56,10 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 
 	DrawFormatString(0, 60, 0xffffff, "Angle : %f", _poly->angle);//角度表示
 	DrawFormatString(0, 80, 0xffffff, "Angle_v : %f", _poly->angular_velocity);//角速度表示
-	DrawFormatString(0, 100, 0xffffff, "Tork : %f", _poly->tork);//トルク量表示
+	DrawFormatString(0, 100, 0xffffff, "Angle_add_v : %f", _poly->angular_add_velocity);//トルク量表示
+	DrawFormatString(0, 120, 0xffffff, "Tork : %f", _poly->tork);//トルク量表示
 
+	
 
 	//_polyのポリゴン数
 	for (int polygon1 = 0; polygon1 < _poly->tri.size(); polygon1++)
@@ -66,7 +68,7 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 		for (int polygon2 = 0; polygon2 < _wall->tri.size(); polygon2++)
 		{
 			float min_overlap = 1.0e30f;//重なりの最小判定範囲、値は10^30乗に設定し一番高い数字にする
-
+			Point old_contact{ 0.0 };
 			bool collision = true;//衝突判定、初期判定はtrueでfor文を回す
 			Vector axis = { 0.0f,0.0f };//方向
 			Vector axis_result = { 0.0f,0.0f };//最終的な計算された方向
@@ -159,6 +161,7 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 					{
 						//接触点から最も近い点を特定
 						contact = _poly->tri[polygon1].vertex[edge];
+						old_contact = contact;
 					}
 
 					// 押し戻しが最小になる場所を更新
@@ -183,7 +186,6 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 
 			//当たっていたフラグを設定する
 			_poly->isHit = true;
-
 			//poly,wallの中心を求める
 			//それぞれの頂点位置を加算してそれを3で割り各ポリゴンの中点を計算
 			for (int i = 0; i < THREE; i++)
@@ -213,14 +215,9 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 			Vector pushback =
 			{
 				axis_result.x * (min_overlap + 0.001f),
-				axis_result.y * (min_overlap + 0.001f)
+				axis_result.y * (min_overlap + 0.001f)*2
 			};
 
-			for (int i = 0; i < THREE; i++)
-			{
-				contact.x += _poly->tri[polygon1].vertex[i].x;
-				contact.y += _poly->tri[polygon1].vertex[i].y;
-			}
 			float vn = _poly->vec.x * axis_result.x + _poly->vec.y * axis_result.y;
 
 			//壁に向かっている速度だけ反射させる
@@ -231,6 +228,9 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 			//反射が-の時
 			if (vec_refrection < 0.0f)
 			{
+
+				
+
 
 				//近似してその差を計算
 				//接触点から物体の中心点までの距離
@@ -254,20 +254,16 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 					contact_velocity.x * normal.x +
 					contact_velocity.y * normal.y;
 
+
 				// 壁に向かっている時だけ衝突の力積を与える
 				if (velocityAlongNormal < 0.0f)
 				{
-					//物体の質量を設定
-					const float invMass = _poly->mass;
-					//逆慣性モーメント設定
-					const float invInertia = _poly->inv_inertia;
-					//慣性モーメント設定
-					const float Inertia = _poly->inertia;
+
 					//rのの外積を計算
 					const float rCrossN = r.x * normal.y - r.y * normal.x;
 
 					const float denominator =
-						invMass + rCrossN * rCrossN * invInertia;
+						_poly->mass + rCrossN * rCrossN * _poly->inv_inertia;
 
 					if (denominator > 0.0001f)
 					{
@@ -284,11 +280,20 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 						if ((int)_poly->angle % 360/_poly->tri.size() != 0)
 						{
 							_poly->angular_velocity =
-								(r.x * impulse.y - r.y * impulse.x) * invInertia;
-							
-							//トルク(回転量)の計算（慣性モーメント×物体の角速度×物体の質量）
-							_poly->tork = Inertia * _poly->angular_velocity * invMass;
+								(r.x * impulse.y - r.y * impulse.x) * _poly->inv_inertia;
+
+							if (_poly->angular_velocity > 1.0f)
+								_poly->angular_velocity = 1.0f;
+							else if (_poly->angular_velocity < -1.0f)
+								_poly->angular_velocity = -1.0f;
+
+							//トルク(回転量)の計算（慣性モーメント×物体の）
+							_poly->tork = _poly->inertia * _poly->angular_velocity * _poly->mass;
+
+
 						}
+						//各加速度をトルクの量/抵抗で計算
+						_poly->angular_add_velocity = ( - _poly->tork / _poly->inv_inertia) / 3;
 					}
 				}
 			}
@@ -297,47 +302,6 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 		}
 	}
 
-	////角度にトルク量を加算
-	//_poly->angle += _poly->tork * 3;
-
-	////角速度が0ではないとき
-	//if (_poly->angular_velocity != 0)
-	//{
-	//	//角速度を0に近づける
-	//	if (_poly->angular_velocity > 0)
-	//		_poly->angular_velocity -= 2;
-	//	else if (_poly->angular_velocity < 0)
-	//		_poly->angular_velocity += 2;
-	//}
-	//const float angularDamping = _poly->rc; // 1秒あたりの減衰の強さ
-
-	////角度を0から360の範囲に設定
-	//if (_poly->angle < 0)
-	//	_poly->angle = 360 + _poly->angle;
-	//else if (_poly->angle > 360)
-	//	_poly->angle = _poly->angle - 360;
-
-	//_poly->angular_velocity *= std::exp(-angularDamping);//ゆっくり減衰させる
-	//_poly->tork *= std::exp(-angularDamping);//ゆっくり減衰させる
-	//if (std::fabs(_poly->tork) < 0.01f)//範囲内なら0とする
-	//	_poly->tork = 0.0f;
-
-	////停止時の回転挙動を設定する
-	//if (_poly->vec.y < 1.0f && _poly->vec.y > -1.0f)
-	//{
-	//	int a = (int)_poly->angle % 180;//余りを算出し挙動を設定
-	//	if (a == 0 || a == 90 || a == 180)//角度が象限ごとの境界ならスキップ
-	//	{
-	//		_poly->angular_velocity = 0.0f;
-	//		return;
-	//	}
-	//	//角度的に負の方に傾く時
-	//	if (a > 0 && a < 45 || a > 90 && a < 135)
-	//		_poly->angle--;
-	//	//角度的に正の方に傾くとき
-	//	else if (a >= 45 && a < 90 || a >= 135 && a <= 179)
-	//		_poly->angle++;
-	//}
 }
 
 //多角形と壁の当たり判定処理
