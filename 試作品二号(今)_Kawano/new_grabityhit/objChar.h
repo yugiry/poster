@@ -52,7 +52,6 @@ public:
 	float ImgWidth{ 0 };//画像の横サイズ
 	float ImgHeight{ 0 };//画像の縦サイズ
 	int radius{ 0 };//半径
-
 	bool vertex_hit{ false };
 	bool isHit{false};
 };

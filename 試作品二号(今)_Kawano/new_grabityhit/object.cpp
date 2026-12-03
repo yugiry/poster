@@ -101,19 +101,14 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 		if (vec.y < 1.0f && vec.y > -1.0f)
 		{
 			int a = (int)angle % 180;//—]‚è‚ðŽZo‚µ‹““®‚ðÝ’è
-			if (a == 0 || a == 90 || a == 180)//Šp“x‚ªÛŒÀ‚²‚Æ‚Ì‹«ŠE‚È‚çƒXƒLƒbƒv
-			{
-				angular_velocity = 0.0f;
-				return 0;
-			}
+
 			//Šp“x“I‚É•‰‚Ì•û‚ÉŒX‚­Žž
 			if (a > 0 && a < 45 || a > 90 && a < 135)
 				angle--;
 			//Šp“x“I‚É³‚Ì•û‚ÉŒX‚­‚Æ‚«
-			else if (a >= 45 && a < 90 || a >= 135 && a <= 179)
+			else if (a >= 45 && a < 90 || a >= 135 && a < 180)
 				angle++;
 		}
-
 
 		//À•WXVˆ—
 		UpDateVertexPosition_Screen(this);

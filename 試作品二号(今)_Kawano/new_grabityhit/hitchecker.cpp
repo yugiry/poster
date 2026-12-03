@@ -74,6 +74,7 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 			Vector axis_result = { 0.0f,0.0f };//最終的な計算された方向
 			Point edge_start;//辺の始点
 			Point edge_end;//辺の終点
+			Vector polygon_distance{0.0f};
 			Vector poly_center{ 0.0f,0.0f };//polyの中点
 			Vector wall_center{ 0.0f,0.0f };//wallの中点
 
@@ -160,7 +161,17 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 					else
 					{
 						//接触点から最も近い点を特定
-						contact = _poly->tri[polygon1].vertex[edge];
+						Vector p_a;
+						Vector p_b;
+						float d_a = Vector_Length(p_a = Sub_Point_Point(_wall->tri[polygon2].vertex[1], _poly->tri[polygon1].vertex[1]));
+						float d_b = Vector_Length(p_b = Sub_Point_Point(_wall->tri[polygon2].vertex[1], _poly->tri[polygon1].vertex[2]));
+
+						//比較して近いほうを最近点として扱う
+						if (d_a < d_b)
+							contact = _poly->tri[polygon1].vertex[1];
+						else
+							contact = _poly->tri[polygon1].vertex[2];
+
 						old_contact = contact;
 					}
 
@@ -215,7 +226,7 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 			Vector pushback =
 			{
 				axis_result.x * (min_overlap + 0.001f),
-				axis_result.y * (min_overlap + 0.001f)*2
+				axis_result.y * (min_overlap + 0.001f)
 			};
 
 			float vn = _poly->vec.x * axis_result.x + _poly->vec.y * axis_result.y;
@@ -273,33 +284,42 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 							normal.y * impulseMagnitude
 						};
 						//角度をポリゴンの数で割った数が現在の角度からの数とのあまりが0の時
-						if ((int)_poly->angle % 360/_poly->tri.size() != 0)
+						if ((int)_poly->angle % 360 / _poly->tri.size() != 0)
 						{
 							_poly->angular_velocity =
 								(r.x * impulse.y - r.y * impulse.x) * _poly->inv_inertia;
 
+							//速度の超過を防ぐ
 							if (_poly->angular_velocity > 1.0f)
 								_poly->angular_velocity = 1.0f;
 							else if (_poly->angular_velocity < -1.0f)
 								_poly->angular_velocity = -1.0f;
 
 							//トルク(回転量)の計算（慣性モーメント×物体の）
-							_poly->tork = _poly->inertia * _poly->angular_velocity * _poly->mass;
+							float a = _poly->inertia * _poly->angular_velocity * _poly->mass;
 
-							
-							if (old_contact.x < _poly->tri[polygon1].vertex[2].x)
-								_poly->tork = -_poly->tork;
+
+							if (contact.x < _wall->tri[polygon2].vertex[1].x && contact.x < _poly->pos.x ||
+								contact.x > _wall->tri[polygon2].vertex[1].x && contact.x < _poly->pos.x)
+							{
+								_poly->tork = -fabs(a);
+							}
+							else if(contact.x < _wall->tri[polygon2].vertex[1].x && contact.x > _poly->pos.x ||
+								contact.x > _wall->tri[polygon2].vertex[1].x && contact.x > _poly->pos.x)
+							{
+								_poly->tork = fabs(a);
+							}
 						}
 						//各加速度をトルクの量/抵抗で計算
-						_poly->angular_add_velocity = ( - _poly->tork / _poly->inv_inertia) / 3;
+						_poly->angular_add_velocity = (-_poly->tork / _poly->inv_inertia) * (_poly->vec.y* 0.005f);
 					}
 				}
 			}
+
 			UpDateVertexPosition_Object(_poly, pushback);
 			return;
 		}
 	}
-
 }
 
 //多角形と壁の当たり判定処理
