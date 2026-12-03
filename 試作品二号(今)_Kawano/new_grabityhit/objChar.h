@@ -51,6 +51,7 @@ public:
 	float tork{0};//回転用トルク
 	float ImgWidth{ 0 };//画像の横サイズ
 	float ImgHeight{ 0 };//画像の縦サイズ
+	int cliff_dir{0};
 	int radius{ 0 };//半径
 	bool vertex_hit{ false };
 	bool isHit{false};

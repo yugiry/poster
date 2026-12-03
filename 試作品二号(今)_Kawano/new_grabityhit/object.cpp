@@ -93,80 +93,34 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 		angular_velocity *= std::exp(-rc);//‚ä‚Á‚­‚èŒ¸Š‚³‚¹‚é
 		tork *= std::exp(-rc /25);//‚ä‚Á‚­‚èŒ¸Š‚³‚¹‚é
 		angular_add_velocity *= std::exp(-rc /25);//‚ä‚Á‚­‚èŒ¸Š‚³‚¹‚é
-		angle += angular_add_velocity * 2;
+		
 		if (std::fabs(tork) < 0.01f)//”ÍˆÍ“à‚È‚ç0‚Æ‚·‚é
 			tork = 0.0f;
-
+		if ((int)angle % 90 == 0)
+			cliff_dir = 0;
 		//’â~‚Ì‰ñ“]‹““®‚ğİ’è‚·‚é
-		if (vec.y < 1.0f && vec.y > -1.0f)
+		if (vec.y < 1.0f && vec.y > -1.0f && cliff_dir == 0)
 		{
 			int a = (int)angle % 180;//—]‚è‚ğZo‚µ‹““®‚ğİ’è
 
 			//Šp“x“I‚É•‰‚Ì•û‚ÉŒX‚­
-			if (a > 0 && a < 45 || a > 90 && a < 135)
+			if (a >= 0 && a < 45 || a >= 90 && a < 135)
 				angle--;
 			//Šp“x“I‚É³‚Ì•û‚ÉŒX‚­‚Æ‚«
 			else if (a >= 45 && a < 90 || a >= 135 && a < 180)
 				angle++;
 		}
-
+		else if (vec.y < 1.0f && vec.y > -1.0f && cliff_dir == 1)
+		{
+			angular_add_velocity =3.0f;
+		}
+		else if (vec.y < 1.0f && vec.y > -1.0f && cliff_dir == 2)
+		{
+			angular_add_velocity = -3.0f;
+		}
+		angle += angular_add_velocity * 2;
 		//À•WXVˆ—
 		UpDateVertexPosition_Screen(this);
-		/* {
-			//ˆÚ“®ˆ—
-			pos.x += vec.x;
-			pos.y += vec.y;
-
-			Vector return_vec{ 0,0 };
-			for (int i = 0; i < vertex_num; i++)
-			{
-				int j = i + 1;
-				if (j == vertex_num)j = 0;
-
-				Vector vertex_vec;
-				float length, a, rad;
-
-				tri[i].vertex[0] = { pos.x,pos.y };
-
-
-
-				//tri[i].vertex[1] = { pos.x + vertexs_vec[i].x,pos.y + vertexs_vec[i].y};
-				length = Vector_Length(vertexs_vec[i]);
-				a = tri[i].angle[1] + angle;
-				if (a >= 360.0f)a -= 360.0f;
-				rad = a * (M_PI / 180.0f);
-				vertex_vec = { (float)cos(rad),-(float)sin(rad) };
-				vertex_vec = Vector_SetLength(vertex_vec, length);
-				tri[i].vertex[1] = { pos.x + vertex_vec.x,pos.y + vertex_vec.y };
-
-
-
-				//tri[i].vertex[2] = { pos.x + vertexs_vec[j].x,pos.y + vertexs_vec[j].y };
-				length = Vector_Length(vertexs_vec[j]);
-				a = tri[i].angle[2] + angle;
-				if (a >= 360.0f)a -= 360.0f;
-				rad = a * (M_PI / 180.0f);
-				vertex_vec = { (float)cos(rad),-(float)sin(rad) };
-				vertex_vec = Vector_SetLength(vertex_vec, length);
-				tri[i].vertex[2] = { pos.x + vertex_vec.x,pos.y + vertex_vec.y };
-
-
-
-				if (tri[i].vertex[1].y > WINDOW_HEIGHT)
-				{
-					return_vec.y = WINDOW_HEIGHT - tri[i].vertex[1].y;
-					vec.y = 0;
-				}
-				else if (tri[i].vertex[2].y > WINDOW_HEIGHT)
-				{
-					return_vec.y = WINDOW_HEIGHT - tri[i].vertex[2].y;
-					vec.y = 0;
-				}
-			}
-
-			pos.x += return_vec.x;
-			pos.y += return_vec.y;
-		}*/
 	}
 
 	return 0;
@@ -176,12 +130,6 @@ void CObject::Draw()
 {
 	DrawCircle(pos.x, pos.y, 4, 0xff0000, true);
 
-	/*for (int i = 0; i < vertexs_vec.size(); i++)
-	{
-		int j = i + 1;
-		if (j == vertexs_vec.size())j = 0;
-		DrawLine(pos.x + vertexs_vec[i].x, pos.y + vertexs_vec[i].y, pos.x + vertexs_vec[j].x, pos.y + vertexs_vec[j].y, 0xffffff, true);
-	}*/
 	for (int i = 0; i < tri.size(); i++)
 	{
 		//int i = 0;

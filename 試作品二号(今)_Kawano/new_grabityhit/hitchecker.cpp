@@ -58,6 +58,7 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 	DrawFormatString(0, 80, 0xffffff, "Angle_v : %f", _poly->angular_velocity);//角速度表示
 	DrawFormatString(0, 100, 0xffffff, "Angle_add_v : %f", _poly->angular_add_velocity);//トルク量表示
 	DrawFormatString(0, 120, 0xffffff, "Tork : %f", _poly->tork);//トルク量表示
+	DrawFormatString(0, 140, 0xffffff, "isCliff : %d", _poly->cliff_dir);//トルク量表示
 
 	DrawCircle(contact.x, contact.y, 6, 0x00ff00, true);
 
@@ -77,6 +78,7 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 			Vector polygon_distance{0.0f};
 			Vector poly_center{ 0.0f,0.0f };//polyの中点
 			Vector wall_center{ 0.0f,0.0f };//wallの中点
+
 
 			//各三角形の辺から垂直なベクトルを作成し、分離軸を使って調べる
 			//調べる三角形の数
@@ -153,7 +155,7 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 						(poly_min > wall_min ? poly_min : wall_min);
 
 					//軸上で離れていれば衝突していないと判定しスキップする
-					if (overlap <= 0.0001f)
+					if (overlap <= 0.001f)
 					{
 						collision = false;
 						break;
@@ -261,65 +263,92 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 					contact_velocity.x * normal.x +
 					contact_velocity.y * normal.y;
 
+				//rのの外積を計算
+				const float rCrossN = r.x * normal.y - r.y * normal.x;
+
+				const float denominator =
+					_poly->mass + rCrossN * rCrossN * _poly->inv_inertia;
 
 				// 壁に向かっている時だけ衝突の力積を与える
-				if (velocityAlongNormal < 0.0f)
+										// _poly->rc は反発係数（0〜1）を想定
+				const float impulseMagnitude =
+					-(1.0f + _poly->rc) * velocityAlongNormal / denominator;
+
+				//反発する方向を設定
+				const Vector impulse{
+					normal.x * impulseMagnitude,
+					normal.y * impulseMagnitude
+				};
+				//角度をポリゴンの数で割った数が現在の角度からの数とのあまりが0の時
+				if ((int)_poly->angle % 360 / _poly->tri.size() != 0)
 				{
+					_poly->angular_velocity =
+						(r.x * impulse.y - r.y * impulse.x) * _poly->inv_inertia;
 
-					//rのの外積を計算
-					const float rCrossN = r.x * normal.y - r.y * normal.x;
+					//速度の超過を防ぐ
+					if (_poly->angular_velocity > 1.0f)
+						_poly->angular_velocity = 1.0f;
+					else if (_poly->angular_velocity < -1.0f)
+						_poly->angular_velocity = -1.0f;
 
-					const float denominator =
-						_poly->mass + rCrossN * rCrossN * _poly->inv_inertia;
+					//トルク(回転量)の計算（慣性モーメント×物体の）
+					float a = _poly->inertia * _poly->angular_velocity * _poly->mass;
 
-					if (denominator > 0.0001f)
+
+					if (contact.x < _wall->tri[polygon2].vertex[1].x && contact.x < _poly->pos.x ||
+						contact.x > _wall->tri[polygon2].vertex[1].x && contact.x < _poly->pos.x)
 					{
-						// _poly->rc は反発係数（0〜1）を想定
-						const float impulseMagnitude =
-							-(1.0f + _poly->rc) * velocityAlongNormal / denominator;
+						_poly->tork = -fabs(a);
+					}
+					else if (contact.x < _wall->tri[polygon2].vertex[1].x && contact.x > _poly->pos.x ||
+						contact.x > _wall->tri[polygon2].vertex[1].x && contact.x > _poly->pos.x)
+					{
+						_poly->tork = fabs(a);
+					}
 
-						//反発する方向を設定
-						const Vector impulse{
-							normal.x * impulseMagnitude,
-							normal.y * impulseMagnitude
-						};
-						//角度をポリゴンの数で割った数が現在の角度からの数とのあまりが0の時
-						if ((int)_poly->angle % 360 / _poly->tri.size() != 0)
+					//静止状態で、_polyのx座標が_wallの頂点1,2間以外にある場合回転させる
+
+					if (_poly->vec.y < 1.0f && _poly->vec.y > -1.0f)
+					{
+						//_wallのvertex1を見る
+						Vector d_a = Sub_Point_Point(_wall->tri[polygon2].vertex[1], _poly->tri[polygon2].vertex[0]);
+						//_wallのvertex2を見る
+						Vector d_b = Sub_Point_Point(_wall->tri[polygon2].vertex[2], _poly->tri[polygon2].vertex[0]);
+
+						//それぞれのベクトル長さを出す
+						float d_size_a = d_a.x;
+						float d_size_b = d_b.x;
+
+						Point most_cloase_d;
+						//比較:最近点を確定
+						//最近点と_polyのx座標を見て、_wallの範囲外にある場合各方向に回転させる
+						if (d_size_a < d_size_b)
 						{
-							_poly->angular_velocity =
-								(r.x * impulse.y - r.y * impulse.x) * _poly->inv_inertia;
+							most_cloase_d = _wall->tri[polygon2].vertex[1];
 
-							//速度の超過を防ぐ
-							if (_poly->angular_velocity > 1.0f)
-								_poly->angular_velocity = 1.0f;
-							else if (_poly->angular_velocity < -1.0f)
-								_poly->angular_velocity = -1.0f;
-
-							//トルク(回転量)の計算（慣性モーメント×物体の）
-							float a = _poly->inertia * _poly->angular_velocity * _poly->mass;
-
-
-							if (contact.x < _wall->tri[polygon2].vertex[1].x && contact.x < _poly->pos.x ||
-								contact.x > _wall->tri[polygon2].vertex[1].x && contact.x < _poly->pos.x)
+							if (most_cloase_d.x > _poly->tri[polygon1].vertex[0].x)
 							{
-								_poly->tork = -fabs(a);
-							}
-							else if(contact.x < _wall->tri[polygon2].vertex[1].x && contact.x > _poly->pos.x ||
-								contact.x > _wall->tri[polygon2].vertex[1].x && contact.x > _poly->pos.x)
-							{
-								_poly->tork = fabs(a);
+								_poly->cliff_dir = 1;
 							}
 						}
-						//各加速度をトルクの量/抵抗で計算
-						_poly->angular_add_velocity = (-_poly->tork / _poly->inv_inertia) * (_poly->vec.y* 0.005f);
+						else
+						{
+							most_cloase_d = _wall->tri[polygon2].vertex[2];
+							if (most_cloase_d.x < _poly->tri[polygon1].vertex[0].x)
+							{
+								_poly->cliff_dir = 2;
+							}
+						}
 					}
 				}
+				//各加速度をトルクの量/抵抗で計算
+				_poly->angular_add_velocity = (-_poly->tork / _poly->inv_inertia) * (_poly->vec.y * 0.005f);
 			}
-
 			UpDateVertexPosition_Object(_poly, pushback);
 			return;
 		}
 	}
+
 }
 
 //多角形と壁の当たり判定処理
