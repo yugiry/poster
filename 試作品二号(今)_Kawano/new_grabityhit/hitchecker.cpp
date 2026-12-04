@@ -316,29 +316,30 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 						Vector d_b = Sub_Point_Point(_wall->tri[polygon2].vertex[2], _poly->tri[polygon2].vertex[0]);
 
 						//それぞれのベクトル長さを出す
-						float d_size_a = d_a.x;
-						float d_size_b = d_b.x;
+						float d_size_a = Vector_Length(d_a);
+						float d_size_b = Vector_Length(d_b);
 
-						Point most_cloase_d;
+						Point most_cloase_d{0,0};
 						//比較:最近点を確定
 						//最近点と_polyのx座標を見て、_wallの範囲外にある場合各方向に回転させる
 						if (d_size_a < d_size_b)
 						{
 							most_cloase_d = _wall->tri[polygon2].vertex[1];
 
-							if (most_cloase_d.x > _poly->tri[polygon1].vertex[0].x)
+							if (most_cloase_d.x > _poly->pos.x)
 							{
 								_poly->cliff_dir = 1;
 							}
 						}
-						else
+						if(d_size_a > d_size_b)
 						{
 							most_cloase_d = _wall->tri[polygon2].vertex[2];
-							if (most_cloase_d.x < _poly->tri[polygon1].vertex[0].x)
+							if (most_cloase_d.x < _poly->pos.x)
 							{
 								_poly->cliff_dir = 2;
 							}
 						}
+						DrawCircle(most_cloase_d.x, most_cloase_d.y, 6, 0x0000ff, true);
 					}
 				}
 				//各加速度をトルクの量/抵抗で計算

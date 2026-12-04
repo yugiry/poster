@@ -112,11 +112,11 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 		}
 		else if (vec.y < 1.0f && vec.y > -1.0f && cliff_dir == 1)
 		{
-			angular_add_velocity =3.0f;
+			angular_add_velocity = 1.0f;
 		}
 		else if (vec.y < 1.0f && vec.y > -1.0f && cliff_dir == 2)
 		{
-			angular_add_velocity = -3.0f;
+			angular_add_velocity = -1.0f;
 		}
 		angle += angular_add_velocity * 2;
 		//À•WXVˆ—
