@@ -62,6 +62,45 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 
 	DrawCircle(contact.x, contact.y, 6, 0x00ff00, true);
 
+	//角度を0から360の範囲に設定
+	if (_poly->angle < 0)
+		_poly->angle = 360;
+	else if (_poly->angle > 360)
+		_poly->angle = 1;
+
+
+	_poly->angular_velocity *= std::exp(-_poly->rc);//ゆっくり減衰させる
+	_poly->tork *= std::exp(-_poly->rc /25);//ゆっくり減衰させる
+	_poly->angular_add_velocity *= std::exp(-_poly->rc / 25);//ゆっくり減衰させる
+	
+	if (std::fabs(_poly->tork) < 0.01f)//範囲内なら0とする
+		_poly->tork = 0.0f;
+	if ((int)_poly->angle % 90 == 0)
+		_poly->cliff_dir = 0;
+	//停止時の回転挙動を設定する
+	if (_poly->vec.y < 1.0f && _poly->vec.y > -1.0f && _poly->cliff_dir == 0)
+	{
+		int a = (int)_poly->angle % 180;//余りを算出し挙動を設定
+
+		//角度的に負の方に傾く時
+		if (a >= 0 && a < 45 || a >= 90 && a < 135)
+			_poly->angle--;
+		//角度的に正の方に傾くとき
+		else if (a >= 45 && a < 90 || a >= 135 && a < 180)
+			_poly->angle++;
+	}
+	else if (_poly->vec.y < 1.0f && _poly->vec.y > -1.0f && _poly->cliff_dir == 1)
+	{
+		_poly->angular_add_velocity = 1.0f;
+		
+	}
+	else if (_poly->vec.y < 1.0f && _poly->vec.y > -1.0f && _poly->cliff_dir == 2)
+	{
+		_poly->angular_add_velocity = -1.0f;
+	}
+	_poly->angle += _poly->angular_add_velocity;
+
+
 	//_polyのポリゴン数
 	for (int polygon1 = 0; polygon1 < _poly->tri.size(); polygon1++)
 	{

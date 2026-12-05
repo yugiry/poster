@@ -84,41 +84,7 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 		if (CheckHitKey(KEY_INPUT_I))angle++;
 		if (CheckHitKey(KEY_INPUT_U))angle--;
 
-		//Šp“x‚ğ0‚©‚ç360‚Ì”ÍˆÍ‚Éİ’è
-		if (angle < 0)
-			angle = 360;
-		else if (angle > 360)
-			angle = 0;
 
-		angular_velocity *= std::exp(-rc);//‚ä‚Á‚­‚èŒ¸Š‚³‚¹‚é
-		tork *= std::exp(-rc /25);//‚ä‚Á‚­‚èŒ¸Š‚³‚¹‚é
-		angular_add_velocity *= std::exp(-rc /25);//‚ä‚Á‚­‚èŒ¸Š‚³‚¹‚é
-		
-		if (std::fabs(tork) < 0.01f)//”ÍˆÍ“à‚È‚ç0‚Æ‚·‚é
-			tork = 0.0f;
-		if ((int)angle % 90 == 0)
-			cliff_dir = 0;
-		//’â~‚Ì‰ñ“]‹““®‚ğİ’è‚·‚é
-		if (vec.y < 1.0f && vec.y > -1.0f && cliff_dir == 0)
-		{
-			int a = (int)angle % 180;//—]‚è‚ğZo‚µ‹““®‚ğİ’è
-
-			//Šp“x“I‚É•‰‚Ì•û‚ÉŒX‚­
-			if (a >= 0 && a < 45 || a >= 90 && a < 135)
-				angle--;
-			//Šp“x“I‚É³‚Ì•û‚ÉŒX‚­‚Æ‚«
-			else if (a >= 45 && a < 90 || a >= 135 && a < 180)
-				angle++;
-		}
-		else if (vec.y < 1.0f && vec.y > -1.0f && cliff_dir == 1)
-		{
-			angular_add_velocity = 1.0f;
-		}
-		else if (vec.y < 1.0f && vec.y > -1.0f && cliff_dir == 2)
-		{
-			angular_add_velocity = -1.0f;
-		}
-		angle += angular_add_velocity * 2;
 		//À•WXVˆ—
 		UpDateVertexPosition_Screen(this);
 	}
