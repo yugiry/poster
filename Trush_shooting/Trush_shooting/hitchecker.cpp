@@ -68,14 +68,30 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 	else if (_poly->angle > 360)
 		_poly->angle = 1;
 
+	if (_wall->angle < 0)
+		_wall->angle = 360;
+	else if (_wall->angle > 360)
+		_wall->angle = 1;
+
+
 	_poly->angular_velocity *= std::exp(-_poly->rc);//ゆっくり減衰させる
 	_poly->tork *= std::exp(-_poly->rc / 25);//ゆっくり減衰させる
 	_poly->angular_add_velocity *= std::exp(-_poly->rc / 25);//ゆっくり減衰させる
+
+	_wall->angular_velocity *= std::exp(-_wall->rc);//ゆっくり減衰させる
+	_wall->tork *= std::exp(-_wall->rc / 25);//ゆっくり減衰させる
+	_wall->angular_add_velocity *= std::exp(-_wall->rc / 25);//ゆっくり減衰させる
 
 	if (std::fabs(_poly->tork) < 0.01f)//範囲内なら0とする
 		_poly->tork = 0.0f;
 	if ((int)_poly->angle % 90 == 0)
 		_poly->cliff_dir = 0;
+
+	if (std::fabs(_wall->tork) < 0.01f)//範囲内なら0とする
+		_wall->tork = 0.0f;
+	if ((int)_wall->angle % 90 == 0)
+		_wall->cliff_dir = 0;
+
 	//停止時の回転挙動を設定する
 	if (_poly->vec.y < 1.0f && _poly->vec.y > -1.0f && _poly->cliff_dir == 0)
 	{
@@ -97,7 +113,29 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 	{
 		_poly->angular_add_velocity = -1.0f;
 	}
+
+	if (_wall->vec.y < 1.0f && _wall->vec.y > -1.0f && _wall->cliff_dir == 0)
+	{
+		int a = (int)_wall->angle % 180;//余りを算出し挙動を設定
+
+		//角度的に負の方に傾く時
+		if (a >= 0 && a < 45 || a >= 90 && a < 135)
+			_wall->angle--;
+		//角度的に正の方に傾くとき
+		else if (a >= 45 && a < 90 || a >= 135 && a < 180)
+			_wall->angle++;
+	}
+	else if (_wall->vec.y < 1.0f && _wall->vec.y > -1.0f && _wall->cliff_dir == 1)
+	{
+		_wall->angular_add_velocity = 1.0f;
+
+	}
+	else if (_wall->vec.y < 1.0f && _wall->vec.y > -1.0f && _wall->cliff_dir == 2)
+	{
+		_wall->angular_add_velocity = -1.0f;
+	}
 	_poly->angle += _poly->angular_add_velocity;
+	_wall->angle += _poly->angular_add_velocity;
 
 	//_polyのポリゴン数
 	for (int polygon1 = 0; polygon1 < _poly->tri.size(); polygon1++)
@@ -323,7 +361,6 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 				//角度をポリゴンの数で割った数が現在の角度からの数とのあまりが0の時
 				if ((int)_poly->angle % 360 / _poly->tri.size() != 0)
 				{
-
 					//各角速度を設定する
 					{
 						//衝突者側
@@ -409,13 +446,13 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 								_poly->cliff_dir = 2;
 							}
 						}
-						DrawCircle(most_cloase_d.x, most_cloase_d.y, 6, 0x0000ff, true);
 					}
 				}
 				//各加速度をトルクの量/抵抗で計算
 				_poly->angular_add_velocity = (-_poly->tork / _poly->inv_inertia) * (_poly->vec.y * 0.005f);
 
-				_poly->angular_add_velocity = (+_wall->tork / _wall->inv_inertia) * (_wall->vec.y * 0.005f);
+				//こちらは反転させた値で設定する
+				_wall->angular_add_velocity = (+_wall->tork / _wall->inv_inertia) * (_wall->vec.y * 0.005f);
 			}
 			UpDateVertexPosition_Object(_poly, pushback);
 			//反転させる
