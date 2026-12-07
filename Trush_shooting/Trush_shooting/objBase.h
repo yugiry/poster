@@ -44,7 +44,7 @@ public:
 	bool FLAG{ true };//オブジェクト存在フラグ
 	bool draw_flag{ true };//オブジェクトの描画フラグ
 	Sprite sprite;//簡易描画クラス
-
+	float avec{0.0f};
 	//オブジェクトリスト,追加オブジェクト用リスト
 	virtual int Action(const ObjList&, ObjList&) = 0;
 	virtual void Draw() = 0;

@@ -83,6 +83,15 @@
     <ClInclude Include="Myfunction.h">
       <Filter>ファンクション</Filter>
     </ClInclude>
+    <ClInclude Include="CollisionUpdate.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="hitchecker.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="wall.h">
+      <Filter>ヘッダー ファイル\オブジェクト</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -114,6 +123,15 @@
     </ClCompile>
     <ClCompile Include="Myfunction.cpp">
       <Filter>ファンクション</Filter>
+    </ClCompile>
+    <ClCompile Include="CollisionUpdate.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="hitchecker.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="wall.cpp">
+      <Filter>ソース ファイル\オブジェクト</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

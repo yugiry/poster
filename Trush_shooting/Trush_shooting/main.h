@@ -20,7 +20,6 @@ using namespace std;
 //基本ウィンドウサイズ
 constexpr auto WINDOW_WIDTH = 1200;	//ウィンドウ横幅
 constexpr auto WINDOW_HEIGHT = 800;	//ウィンドウ縦幅
-
 constexpr auto HALF = 2;
 constexpr auto THREE = 3;
 
@@ -33,6 +32,8 @@ extern int G_SCORE;//グローバルスコア
  struct Vector {
 	float x, y;
 };
+
+ constexpr Vector base_angle{1.0f,0.0f};//単位円の角度
 
  struct Poly {
 	 vector<Point> vertex;

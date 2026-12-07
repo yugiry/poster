@@ -68,7 +68,6 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 	else if (_poly->angle > 360)
 		_poly->angle = 1;
 
-
 	_poly->angular_velocity *= std::exp(-_poly->rc);//ゆっくり減衰させる
 	_poly->tork *= std::exp(-_poly->rc /25);//ゆっくり減衰させる
 	_poly->angular_add_velocity *= std::exp(-_poly->rc / 25);//ゆっくり減衰させる
@@ -99,7 +98,6 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 		_poly->angular_add_velocity = -1.0f;
 	}
 	_poly->angle += _poly->angular_add_velocity;
-
 
 	//_polyのポリゴン数
 	for (int polygon1 = 0; polygon1 < _poly->tri.size(); polygon1++)

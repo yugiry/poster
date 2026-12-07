@@ -31,10 +31,7 @@ bool CheckInPolygon(vector<Point> _short_pos, vector<float> _length, BaseVector*
 	{
 		int j = i + 1;
 		if (j == _poly->vertex_num)j = 0;
-
-
 	}
-
 	return  false;
 }
 

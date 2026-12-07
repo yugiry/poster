@@ -14,6 +14,8 @@ int CResult::UpDate() {
 		manager->Scene_Change(make_unique<CTitle>(manager));
 		return 0;
 	}
+
+	return 0;
 }
 
 void CResult::Draw() {

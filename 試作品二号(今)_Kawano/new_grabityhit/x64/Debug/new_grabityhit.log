@@ -7,29 +7,7 @@ C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\objBase.h
   
 C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\hitchecker.cpp(63,31): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
 C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\hitchecker.cpp(63,20): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\hitchecker.cpp(381,48): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\hitchecker.cpp(381,31): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\hitchecker.cpp(413,11): warning C4101: 'old_pos': ローカル変数は 1 度も使われていません。
-  object.cpp
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\objBase.h(29,7): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-  (ソース ファイル 'object.cpp' をコンパイルしています)
-  
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\objBase.h(29,4): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-  (ソース ファイル 'object.cpp' をコンパイルしています)
-  
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\object.cpp(97,23): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\object.cpp(97,16): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\object.cpp(102,88): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\object.cpp(102,68): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\object.cpp(102,48): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\object.cpp(102,28): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\object.cpp(103,88): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\object.cpp(103,68): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\object.cpp(103,48): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\object.cpp(103,28): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\object.cpp(104,88): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\object.cpp(104,68): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\object.cpp(104,48): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\object.cpp(104,28): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-  コードを生成中...
+C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\hitchecker.cpp(380,48): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\hitchecker.cpp(380,31): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\new_grabityhit\hitchecker.cpp(412,11): warning C4101: 'old_pos': ローカル変数は 1 度も使われていません。
   new_grabityhit.vcxproj -> C:\Users\takum\Desktop\Phys\試作品二号(今)_Kawano\x64\Debug\new_grabityhit.exe

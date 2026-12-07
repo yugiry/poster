@@ -23,7 +23,7 @@ public:
 
 	int sound[8]{ 0,0,0,0,0,0,0,0 };//デフォルトではサウンド保持数は8個
 
-	~Character() { 
+	~Character() {
 		DeleteGraph(img);
 		for (int i = 0; i < 8; i++) DeleteSoundMem(sound[i]);
 	}
@@ -40,16 +40,21 @@ public:
 	Vector vec{ 0,0 };//移動ベクトル
 	vector<Poly> tri;//ポリゴン
 	float g{ 0.98f };//重力加速度
+	float mass{ 1.0f };//物体の質量
+	float angular_velocity{ 0.0f };//角速度
+	float angular_add_velocity{ 0.0f };//角加速度
+	float inertia{ 1.0f };//慣性モーメント
+	float inv_inertia{ 0.01f };//逆慣性モーメント
 	float rc{ 0 };//反発係数(0.0f ～ 1.0f)
 
 	float angle{ 0 };//オブジェクトの角度
-	float avec{ 0 };//オブジェクトの加速度
-
+	float tork{ 0 };//回転用トルク
 	float ImgWidth{ 0 };//画像の横サイズ
 	float ImgHeight{ 0 };//画像の縦サイズ
+	int cliff_dir{ 0 };
 	int radius{ 0 };//半径
-
 	bool vertex_hit{ false };
+	bool isHit{ false };
 };
 
 //キャラクターベース3D

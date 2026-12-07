@@ -1,9 +1,13 @@
-﻿  game.cpp
-C:\Users\RiTe2\OneDrive\Desktop\post\Trush_shooting\Trush_shooting\objBase.h(29,7): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-  (ソース ファイル 'game.cpp' をコンパイルしています)
+﻿  hitchecker.cpp
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\objBase.h(29,7): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
   
-C:\Users\RiTe2\OneDrive\Desktop\post\Trush_shooting\Trush_shooting\objBase.h(29,4): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-  (ソース ファイル 'game.cpp' をコンパイルしています)
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\objBase.h(29,4): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
   
-C:\Users\RiTe2\OneDrive\Desktop\post\Trush_shooting\Trush_shooting\game.cpp(41,37): warning C4267: '引数': 'size_t' から 'int' に変換しました。データが失われているかもしれません。
-  Trush_shooting.vcxproj -> C:\Users\RiTe2\OneDrive\Desktop\post\Trush_shooting\x64\Debug\Trush_shooting.exe
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\hitchecker.cpp(63,31): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\hitchecker.cpp(63,20): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\hitchecker.cpp(412,48): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\hitchecker.cpp(412,31): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\hitchecker.cpp(449,11): warning C4101: 'old_pos': ローカル変数は 1 度も使われていません。
+  Trush_shooting.vcxproj -> C:\Users\takum\Desktop\Phys\Trush_shooting\x64\Debug\Trush_shooting.exe

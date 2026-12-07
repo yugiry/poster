@@ -1,8 +1,16 @@
 #pragma once
-
 //オブジェクトID
 enum class ObjID {
-	PLAYER,
-	ENEMY,
-	BULLET
+	POLYGON,
+	CIRCLE,
+	WALL
+};
+
+//ゴミのID
+enum class NameID {
+	PAPER,
+	CAN,
+	PET,
+	LAVEL,
+	CAP,
 };

@@ -3,6 +3,7 @@
 #include "Scene_Manager.h"
 #include "objBase.h"
 #include "CCamera.h"
+#include "hitchecker.h"
 
 class CGame :public CScene
 {
@@ -34,5 +35,7 @@ public:
 		for (auto& x : obj)
 			base.push_back(move(x));
 	}
+
+	HitChecker* hitchecker = new HitChecker();//当たり判定
 	//CCamera* camera;//カメラオブジェクト
 };
