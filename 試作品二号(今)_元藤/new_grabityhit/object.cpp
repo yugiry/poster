@@ -81,8 +81,6 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 		if (CheckHitKey(KEY_INPUT_I))angle++;
 		if (CheckHitKey(KEY_INPUT_U))angle--;
 
-		//座標更新処理
-		UpDateVertexPosition_Screen(this);
 		/* { 
 			//移動処理
 			pos.x += vec.x;
@@ -139,6 +137,13 @@ int CObject::Action(const ObjList& base, ObjList& add_list)
 			pos.y += return_vec.y;
 		}*/
 	}
+	else {
+		if (CheckHitKey(KEY_INPUT_LEFT))angle++;
+		if (CheckHitKey(KEY_INPUT_RIGHT))angle--;
+	}
+
+	//座標更新処理
+	UpDateVertexPosition_Screen(this);
 
 	return 0;
 }

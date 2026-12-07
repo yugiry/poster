@@ -120,7 +120,9 @@ void UpDateVertexPosition_Object(BaseVector* _obj, Vector vec)
 	_obj->pos.x += vec.x;
 	_obj->pos.y += vec.y;
 
-	Vector return_vec{ 0,0 };
+	//‰ñ“]ˆ—
+	_obj->angle += _obj->avec;
+
 	for (int i = 0; i < _obj->vertex_num; i++)
 	{
 		int j = i + 1;
@@ -136,7 +138,4 @@ void UpDateVertexPosition_Object(BaseVector* _obj, Vector vec)
 		UpDateVectorRadian(&_obj->tri[i].vertex[2], _obj->tri[i].angle[2] + _obj->angle, Vector_Length(_obj->vertexs_vec[j]), _obj->pos);
 
 	}
-
-	_obj->pos.x += return_vec.x;
-	_obj->pos.y += return_vec.y;
 }

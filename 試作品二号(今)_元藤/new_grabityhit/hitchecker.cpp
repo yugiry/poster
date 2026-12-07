@@ -2,10 +2,7 @@
 #include "function.h"
 
 //コンストラクタ
-HitChecker::HitChecker()
-{
-
-}
+HitChecker::HitChecker(){}
 
 //当たり判定の更新処理
 int HitChecker::CheckerUpdate(const ObjList& base)
@@ -51,7 +48,10 @@ int HitChecker::CheckerUpdate(const ObjList& base)
 //多角形と壁の当たり判定処理
 void HitChecker::HitCheck_PW(BaseVector* _poly, BaseVector* _wall)
 {
+	//反発力
 	Vector return_vec{ 0,0 };
+	//角速度設定用
+	float poly_velocity{ 0.0f };
 
 	//_polyのポリゴン分調べる
 	for (int polygon1 = 0; polygon1 < _poly->tri.size(); polygon1++)
@@ -82,19 +82,26 @@ void HitChecker::HitCheck_PW(BaseVector* _poly, BaseVector* _wall)
 					cross[i] = v1.x * v2.y - v1.y * v2.x;
 				}
 
+				//判定の確認
 				if ((cross[0] > 0 && cross[1] > 0 && cross[2] > 0) || (cross[0] < 0 && cross[1] < 0 && cross[2] < 0))
 				{
-					//
+					//反発力を計算
 					Vector return_power{ _poly->tri[polygon1].vertex[2].y - _poly->tri[polygon1].vertex[1].y,-(_poly->tri[polygon1].vertex[2].x - _poly->tri[polygon1].vertex[1].x) };
 					return_power = Vector_SetLength(return_power, Vector_Length(_poly->vec) * _poly->rc);
 
-					//重力加速をリセット
+					//加速度をリセット
 					_poly->vec = return_power;
 
 					//当たった位置まで戻す
 					Point near_pos = Near_Point_Line(p, _wall->tri[polygon2].vertex[1], _wall->tri[polygon2].vertex[2]);
-					return_vec = { near_pos.x - p.x,near_pos.y - p.y };
-					//UpDateVertexPosition_Object(_poly, return_vec);
+					Vector return_vec2 = { near_pos.x - p.x,near_pos.y - p.y };
+					if (Vector_Length(return_vec) < Vector_Length(return_vec2))
+						return_vec = return_vec2;
+
+					//反発力から回転力を計算する
+					//反発力を頂点に仮適応させて動いた分の角度を求める
+					Point rota_after = { _poly->tri[polygon1].vertex[vertex1].x + return_power.x,_poly->tri[polygon1].vertex[vertex1].y + return_power.y };
+
 				}
 			}
 		}
@@ -137,7 +144,6 @@ void HitChecker::HitCheck_PW(BaseVector* _poly, BaseVector* _wall)
 					//当たった位置まで戻す
 					Point near_pos = Near_Point_Line(p, _poly->tri[polygon2].vertex[1], _poly->tri[polygon2].vertex[2]);
 					Vector return_vec2 = { p.x - near_pos.x,p.y - near_pos.y };
-
 					if (Vector_Length(return_vec) < Vector_Length(return_vec2))
 						return_vec = return_vec2;
 

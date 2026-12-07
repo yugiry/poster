@@ -1,0 +1,9 @@
+﻿  game.cpp
+C:\Users\RiTe2\OneDrive\Desktop\post\Trush_shooting\Trush_shooting\objBase.h(29,7): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+  (ソース ファイル 'game.cpp' をコンパイルしています)
+  
+C:\Users\RiTe2\OneDrive\Desktop\post\Trush_shooting\Trush_shooting\objBase.h(29,4): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+  (ソース ファイル 'game.cpp' をコンパイルしています)
+  
+C:\Users\RiTe2\OneDrive\Desktop\post\Trush_shooting\Trush_shooting\game.cpp(41,37): warning C4267: '引数': 'size_t' から 'int' に変換しました。データが失われているかもしれません。
+  Trush_shooting.vcxproj -> C:\Users\RiTe2\OneDrive\Desktop\post\Trush_shooting\x64\Debug\Trush_shooting.exe
