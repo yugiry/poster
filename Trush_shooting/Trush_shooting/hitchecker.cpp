@@ -343,14 +343,14 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 					_poly->mass + rCrossN * rCrossN * _poly->inv_inertia;
 
 				// 壁に向かっている時だけ衝突の力積を与える
-										// _poly->rc は反発係数（0〜1）を想定
+				// _poly->rc は反発係数（0〜1）を想定
 				const float impulseMagnitude =
 					-(1.0f + _poly->rc) * velocityAlongNormal / denominator;
 
 				//反発する方向を設定
 				const Vector impulse{
-					normal.x * impulseMagnitude,
-					normal.y * impulseMagnitude
+					normal.x * impulseMagnitude * 2,
+					normal.y * impulseMagnitude * 2
 				};
 				//角度をポリゴンの数で割った数が現在の角度からの数とのあまりが0の時
 				if ((int)_poly->angle % 360 / _poly->tri.size() != 0)
@@ -745,8 +745,8 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 
 				//反発する方向を設定
 				const Vector impulse{
-					normal.x * impulseMagnitude,
-					normal.y * impulseMagnitude
+					normal.x * impulseMagnitude * 2,
+					normal.y * impulseMagnitude * 2
 				};
 				//角度をポリゴンの数で割った数が現在の角度からの数とのあまりが0の時
 				if ((int)_poly1->angle % 360 / _poly1->tri.size() != 0)
@@ -851,7 +851,6 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 			return;
 		}
 	}
-
 }
 
 //円と円の当たり判定処理

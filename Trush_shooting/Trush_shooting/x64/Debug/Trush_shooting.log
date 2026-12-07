@@ -1,43 +1,9 @@
 ﻿  モジュール依存関係のソースをスキャンしています...
-  game.cpp
+  hitchecker.cpp
 C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\objBase.h(29,7): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-  (ソース ファイル 'game.cpp' をコンパイルしています)
+  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
   
 C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\objBase.h(29,4): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-  (ソース ファイル 'game.cpp' をコンパイルしています)
+  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
   
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\game.cpp(28,55): warning C4244: '=': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\game.cpp(30,55): warning C4244: '=': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\game.cpp(32,53): warning C4244: '=': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\game.cpp(36,52): warning C4244: '=': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\game.cpp(38,52): warning C4244: '=': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\game.cpp(92,37): warning C4267: '引数': 'size_t' から 'int' に変換しました。データが失われているかもしれません。
-  wall.cpp
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\objBase.h(29,7): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-  (ソース ファイル 'wall.cpp' をコンパイルしています)
-  
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\objBase.h(29,4): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-  (ソース ファイル 'wall.cpp' をコンパイルしています)
-  
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(9,13): warning C4244: '=': 'int' から 'float' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(10,14): warning C4244: '=': 'int' から 'float' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(67,52): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(67,33): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(67,22): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(67,14): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(68,24): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(68,17): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(73,88): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(73,68): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(73,48): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(73,28): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(74,88): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(74,68): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(74,48): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(74,28): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(75,88): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(75,68): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(75,48): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\wall.cpp(75,28): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-  コードを生成中...
   Trush_shooting.vcxproj -> C:\Users\takum\Desktop\Phys\Trush_shooting\x64\Debug\Trush_shooting.exe
