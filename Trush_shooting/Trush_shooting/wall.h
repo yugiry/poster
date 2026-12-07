@@ -8,4 +8,7 @@ public:
 
 	int Action(const ObjList&, ObjList&);
 	void Draw();
+
+private:
+	Point dpos{0,0};
 };

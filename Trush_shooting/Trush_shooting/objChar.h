@@ -55,6 +55,17 @@ public:
 	int radius{ 0 };//半径
 	bool vertex_hit{ false };
 	bool isHit{ false };
+
+	int CutX{ 0 };//画像切り取り位置x
+	int CutY{ 0 };//画像切り取り位置y
+
+	int sound[8]{ 0,0,0,0,0,0,0,0 };//デフォルトではサウンド保持数は8個
+
+	//メモリ解放
+	~PhysicsCharacter() {
+		DeleteGraph(img);
+		for (int i = 0; i < 8; i++) DeleteSoundMem(sound[i]);
+	}
 };
 
 //キャラクターベース3D

@@ -5,9 +5,23 @@
 #include "function.h"
 #include "result.h"
 #include "object.h"
+
 #include "wall.h"
+#include "crane.h"
+
+//ゴミ
+#include "can.h"
+
+//UI
+#include "score_bar.h"
+
+
 //コンストラクタ
 CGame::CGame(CManager* p) :CScene(p){
+
+	//アーム生成
+	base.push_back(make_unique<CCrane>());
+
 	Point pos; int w, h;
 	//壁生成
 	{
@@ -25,9 +39,26 @@ CGame::CGame(CManager* p) :CScene(p){
 		base.push_back(make_unique<CWall>(pos, w, h));
 	}
 
+	//オブジェクト生成(仮)
+	//base.push_back(make_unique<CObject>(0));
+	//base.push_back(make_unique<CObject>(1));
+
 	//オブジェクト生成
-	base.push_back(make_unique<CObject>(0));
-	base.push_back(make_unique<CObject>(1));
+	pos.x = WINDOW_WIDTH / 2 - 200;
+	pos.y = WINDOW_HEIGHT - 100;
+	base.push_back(make_unique<CCan>(pos));
+	pos.x += 32;
+	base.push_back(make_unique<CCan>(pos));
+	pos.x += 32;
+	base.push_back(make_unique<CCan>(pos));
+	pos.x += 32;
+	base.push_back(make_unique<CCan>(pos));
+
+
+	//UI生成
+	pos = {1000,250};
+	base.push_back(make_unique<CScore_Bar>(pos));
+
 }
 CGame::CGame(CManager* p,ObjList carry) :CScene(p) {
 }

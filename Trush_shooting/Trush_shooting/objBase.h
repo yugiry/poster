@@ -41,6 +41,7 @@ class BaseVector : public PhysicsCharacter {
 public:
 	int pri{ 0 };//描画の順番
 	int ID{ -1 };//オブジェクトID
+	int PhysID{-1};//物理挙動用のID
 	bool FLAG{ true };//オブジェクト存在フラグ
 	bool draw_flag{ true };//オブジェクトの描画フラグ
 	Sprite sprite;//簡易描画クラス

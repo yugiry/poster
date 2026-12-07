@@ -13,7 +13,8 @@ CObject::CObject(int _type)
 		ImgWidth = 100;
 		ImgHeight = 300;
 		can = true;
-		ID = (int)ObjID::POLYGON;
+		PhysID = (int)ObjID::POLYGON;
+		pri = 1;
 		break;
 	case 1:
 		pos.x = WINDOW_WIDTH / 2;
@@ -21,7 +22,8 @@ CObject::CObject(int _type)
 
 		ImgWidth = 300;
 		ImgHeight = 100;
-		ID = (int)ObjID::WALL;
+		PhysID = (int)ObjID::WALL;
+		pri = 2;
 		break;
 	case 2:
 		pos.x = pos.y = 0;

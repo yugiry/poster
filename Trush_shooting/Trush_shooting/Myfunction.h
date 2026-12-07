@@ -25,3 +25,6 @@ void UpDateVertexPosition_Screen(BaseVector*);
 
 //座標更新処理(オブジェクト用)
 void UpDateVertexPosition_Object(BaseVector*, Vector);
+
+//箱を描画する
+void FreeDrawBox(Point p, Vector vh, int w, int h);

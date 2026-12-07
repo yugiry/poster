@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\crane.obj",
+            "outputs": [
+                "x64\\Debug\\crane.h_26BDEA27B71AB98D.ifc.dt.module.json",
+                "x64\\Debug\\crane.h_26BDEA27B71AB98D.ifc.dt.d.json",
+                "x64\\Debug\\crane.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "C:\\Users\\takum\\Desktop\\Phys\\Trush_shooting\\Trush_shooting\\crane.h",
+                    "source-path": "c:\\users\\takum\\desktop\\phys\\trush_shooting\\trush_shooting\\crane.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

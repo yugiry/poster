@@ -30,6 +30,18 @@
     <Filter Include="ファンクション">
       <UniqueIdentifier>{57c2c04b-1467-404b-b0b6-bac34f541479}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\オブジェクト\ゴミ">
+      <UniqueIdentifier>{4735fcf7-9db0-4a76-b3e2-2bfe3b670e76}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\オブジェクト\ゴミ">
+      <UniqueIdentifier>{06d8adf8-0d6c-49c8-acc5-ebbf0b4dfc05}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\オブジェクト\UI">
+      <UniqueIdentifier>{911cc552-52e6-465c-83ca-8d9914ad3eab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\オブジェクト\UI">
+      <UniqueIdentifier>{a63b4cf3-ece3-4b6c-80e7-45b017b1b0a5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="main.h">
@@ -92,6 +104,18 @@
     <ClInclude Include="wall.h">
       <Filter>ヘッダー ファイル\オブジェクト</Filter>
     </ClInclude>
+    <ClInclude Include="arm.h">
+      <Filter>ヘッダー ファイル\オブジェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="hitobj.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="can.h">
+      <Filter>ヘッダー ファイル\オブジェクト\ゴミ</Filter>
+    </ClInclude>
+    <ClInclude Include="score_bar.h">
+      <Filter>ヘッダー ファイル\オブジェクト\UI</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -132,6 +156,24 @@
     </ClCompile>
     <ClCompile Include="wall.cpp">
       <Filter>ソース ファイル\オブジェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="arm.cpp">
+      <Filter>ソース ファイル\オブジェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="crane.h">
+      <Filter>ヘッダー ファイル\オブジェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="crane.cpp">
+      <Filter>ソース ファイル\オブジェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="hitobj.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="can.cpp">
+      <Filter>ソース ファイル\オブジェクト\ゴミ</Filter>
+    </ClCompile>
+    <ClCompile Include="score_bar.cpp">
+      <Filter>ソース ファイル\オブジェクト\UI</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

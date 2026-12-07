@@ -3,7 +3,16 @@
 enum class ObjID {
 	POLYGON,
 	CIRCLE,
-	WALL
+	WALL,
+	GDELETE,
+	ARM,
+	INCINERATOR,
+	PRESSMACHINE,
+	PRESS,
+	BURNABLE,
+	CRUMB,
+	PLASTIC,
+	SCRAP,
 };
 
 //ÉSÉ~ÇÃID
