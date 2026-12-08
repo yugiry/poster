@@ -34,11 +34,11 @@ CGame::CGame(CManager* p) :CScene(p){
 	Point pos; int w, h;
 	//ï«ê∂ê¨
 	{
-		pos.x = 250; pos.y = 200; w = 30; h = WINDOW_HEIGHT - pos.y;
+		pos.x = 250; pos.y = 200; w = 20; h = WINDOW_HEIGHT - pos.y;
 		base.push_back(make_unique<CWall>(pos,w,h));
-		pos.x = 580; pos.y = 200; w = 30; h = WINDOW_HEIGHT - pos.y;
+		pos.x = 580; pos.y = 200; w = 20; h = WINDOW_HEIGHT - pos.y;
 		base.push_back(make_unique<CWall>(pos, w, h));
-		pos.x = 850; pos.y = 0; w = 30; h = WINDOW_HEIGHT - pos.y;
+		pos.x = 850; pos.y = 0; w = 20; h = WINDOW_HEIGHT - pos.y;
 		base.push_back(make_unique<CWall>(pos, w, h));
 		pos.x = 0; pos.y = WINDOW_HEIGHT - 10; w = 250; h = 10;
 		base.push_back(make_unique<CWall>(pos, w, h));

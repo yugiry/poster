@@ -8,8 +8,8 @@ CPaper::CPaper(Point p)
 
 	img = LoadGraph("image\\Trash.png");
 
-	ImgWidth = 64;
-	ImgHeight = 64;
+	ImgWidth = 32;
+	ImgHeight = 32;
 
 	CutX = 0;
 	CutY = 32;
@@ -74,7 +74,7 @@ int CPaper::Action(const ObjList& base,ObjList& add_base)
 
 void CPaper::Draw()
 {
-	DrawRectRotaGraph(pos.x, pos.y, CutX, CutY, ImgWidth, ImgHeight/2, 2, RADIAN(angle), img, true);
+	DrawRectRotaGraph(pos.x, pos.y, CutX, CutY, ImgWidth, ImgHeight, 1, RADIAN(angle), img, true);
 	DrawCircle(pos.x, pos.y, 4, 0xff0000, true);
 	for (int i = 0; i < tri.size(); i++)
 	{
