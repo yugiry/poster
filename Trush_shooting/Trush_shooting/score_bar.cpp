@@ -14,7 +14,7 @@ CScore_Bar::CScore_Bar(Point p)
 int CScore_Bar::Action(const ObjList& base ,ObjList& add_base)
 {
 	//ゲージの中央値からの増減量で計算する
-	m_gauge_percent = 1.0f - m_gauge_point + (float)G_SCORE / 1000;//ゲージの中央値(0.5) + スコア量(/1000で少数に設定)
+	m_gauge_percent = 1.0f - m_gauge_point + (float)G_SCORE / 100;//ゲージの中央値(0.5) + スコア量(/1000で少数に設定)
 	m_gauge_size = (pos.y + m_gauge_height) - m_gauge_height * m_gauge_percent;//ゲージ終端 - ゲージの長さ * 比率
 
 	return 0;

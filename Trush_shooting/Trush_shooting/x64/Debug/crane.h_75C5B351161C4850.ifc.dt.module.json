@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\crane.obj",
+            "outputs": [
+                "x64\\Debug\\crane.h_75C5B351161C4850.ifc.dt.module.json",
+                "x64\\Debug\\crane.h_75C5B351161C4850.ifc.dt.d.json",
+                "x64\\Debug\\crane.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "C:\\Users\\GA3\\Desktop\\Phys\\Trush_shooting\\Trush_shooting\\crane.h",
+                    "source-path": "c:\\users\\ga3\\desktop\\phys\\trush_shooting\\trush_shooting\\crane.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

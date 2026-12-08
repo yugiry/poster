@@ -12,6 +12,9 @@
 //ゴミ
 #include "can.h"
 
+//仕分け機械
+#include "incinerator.h"
+
 //UI
 #include "score_bar.h"
 
@@ -21,6 +24,9 @@ CGame::CGame(CManager* p) :CScene(p){
 
 	//アーム生成
 	base.push_back(make_unique<CCrane>());
+
+	//仕分け機械生成
+	base.push_back(make_unique<CIncinerator>());
 
 	Point pos; int w, h;
 	//壁生成
@@ -53,7 +59,6 @@ CGame::CGame(CManager* p) :CScene(p){
 	base.push_back(make_unique<CCan>(pos));
 	pos.x += 32;
 	base.push_back(make_unique<CCan>(pos));
-
 
 	//UI生成
 	pos = {1000,250};
@@ -95,7 +100,6 @@ int CGame::UpDate(){
 		manager->Scene_Change(make_unique<CResult>(manager,false));
 		return 0;
 	}
-
 	return 0;
 }
 

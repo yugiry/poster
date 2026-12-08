@@ -42,6 +42,12 @@
     <Filter Include="ソース ファイル\オブジェクト\UI">
       <UniqueIdentifier>{a63b4cf3-ece3-4b6c-80e7-45b017b1b0a5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\オブジェクト\仕分け機械">
+      <UniqueIdentifier>{b4f74fd7-472b-4ff8-ab53-f7a8e43f6d4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\オブジェクト\仕分け機械">
+      <UniqueIdentifier>{81630e7f-1b0e-4ddc-b380-9d4563e5952b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="main.h">
@@ -116,6 +122,9 @@
     <ClInclude Include="score_bar.h">
       <Filter>ヘッダー ファイル\オブジェクト\UI</Filter>
     </ClInclude>
+    <ClInclude Include="incinerator.h">
+      <Filter>ヘッダー ファイル\オブジェクト\仕分け機械</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -174,6 +183,9 @@
     </ClCompile>
     <ClCompile Include="score_bar.cpp">
       <Filter>ソース ファイル\オブジェクト\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="incinerator.cpp">
+      <Filter>ソース ファイル\オブジェクト\仕分け機械</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

@@ -17,8 +17,8 @@ private:
 	const float m_max_gaige{ 1.0f };
 	const float m_gauge_point{ 0.5f };
 
-	float m_gauge_percent = m_gauge_percent;
-	int m_gauge_size;
+	float m_gauge_percent{0};
+	int m_gauge_size{ 0 };
 	int m_image_wither_tree{ -1 };
 	int m_image_lived_tree{ -1 };
 };
