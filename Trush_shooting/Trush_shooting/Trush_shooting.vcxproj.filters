@@ -125,6 +125,15 @@
     <ClInclude Include="incinerator.h">
       <Filter>ヘッダー ファイル\オブジェクト\仕分け機械</Filter>
     </ClInclude>
+    <ClInclude Include="pressmachine.h">
+      <Filter>ヘッダー ファイル\オブジェクト\仕分け機械</Filter>
+    </ClInclude>
+    <ClInclude Include="scrap.h">
+      <Filter>ヘッダー ファイル\オブジェクト\ゴミ</Filter>
+    </ClInclude>
+    <ClInclude Include="paper.h">
+      <Filter>ヘッダー ファイル\オブジェクト\ゴミ</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -186,6 +195,15 @@
     </ClCompile>
     <ClCompile Include="incinerator.cpp">
       <Filter>ソース ファイル\オブジェクト\仕分け機械</Filter>
+    </ClCompile>
+    <ClCompile Include="pressmachine.cpp">
+      <Filter>ソース ファイル\オブジェクト\仕分け機械</Filter>
+    </ClCompile>
+    <ClCompile Include="scrap.cpp">
+      <Filter>ソース ファイル\オブジェクト\ゴミ</Filter>
+    </ClCompile>
+    <ClCompile Include="paper.cpp">
+      <Filter>ソース ファイル\オブジェクト\ゴミ</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

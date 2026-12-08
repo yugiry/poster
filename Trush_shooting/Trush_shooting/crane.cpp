@@ -2,6 +2,8 @@
 #include "crane.h"
 #include "function.h"
 #include "hitobj.h"
+#include "can.h"
+#include "paper.h"
 
 constexpr bool OPEN = true;		//アームが開いている
 constexpr bool CLOSE = false;	//アームが閉じている
@@ -33,6 +35,14 @@ CCrane::CCrane()
 
 int CCrane::Action(const ObjList& base, ObjList& add_base) 
 {
+
+	Point p;
+	p.x = WINDOW_WIDTH / 2 - 200;
+	p.y = 120;
+	if (CheckHitKey(KEY_INPUT_1))
+		add_base.push_back(make_unique<CCan>(p));
+	if (CheckHitKey(KEY_INPUT_2))
+		add_base.push_back(make_unique<CPaper>(p));
 	//アームが閉まっている時
 	if (arm_state == CLOSE)
 	{

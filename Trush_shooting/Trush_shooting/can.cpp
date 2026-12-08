@@ -8,8 +8,8 @@ CCan::CCan(Point p)
 
 	img = LoadGraph("image\\Trash.png");
 
-	ImgWidth = 32;
-	ImgHeight = 32;
+	ImgWidth = 64;
+	ImgHeight = 64;
 
 	CutX = 0;
 	CutY = 0;
@@ -74,15 +74,13 @@ int CCan::Action(const ObjList& base, ObjList& add_base)
 
 void CCan::Draw()
 {
-	DrawRectRotaGraph(pos.x, pos.y, CutX, CutY, ImgWidth, ImgHeight, 1, RADIAN(angle), img, true);
-	//	DrawCircle(pos.x, pos.y, 4, 0xff0000, true);
-
-	//for (int i = 0; i < tri.size(); i++)
-	//{
-	//	//int i = 0;
-	//	DrawLine(tri[i].vertex[0].x, tri[i].vertex[0].y, tri[i].vertex[1].x, tri[i].vertex[1].y, 0xffffff, true);
-	//	DrawLine(tri[i].vertex[1].x, tri[i].vertex[1].y, tri[i].vertex[2].x, tri[i].vertex[2].y, 0xffffff, true);
-	//	DrawLine(tri[i].vertex[2].x, tri[i].vertex[2].y, tri[i].vertex[0].x, tri[i].vertex[0].y, 0xffffff, true);
-	//}
+	DrawRectRotaGraph(pos.x, pos.y, CutX, CutY, ImgWidth, ImgHeight/2, 2, RADIAN(angle), img, true);
+	DrawCircle(pos.x, pos.y, 4, 0xff0000, true);
+	for (int i = 0; i < tri.size(); i++)
+	{
+		DrawLine(tri[i].vertex[0].x, tri[i].vertex[0].y, tri[i].vertex[1].x, tri[i].vertex[1].y, 0xffffff, true);
+		DrawLine(tri[i].vertex[1].x, tri[i].vertex[1].y, tri[i].vertex[2].x, tri[i].vertex[2].y, 0xffffff, true);
+		DrawLine(tri[i].vertex[2].x, tri[i].vertex[2].y, tri[i].vertex[0].x, tri[i].vertex[0].y, 0xffffff, true);
+	}
 
 }

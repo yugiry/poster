@@ -11,9 +11,11 @@
 
 //ゴミ
 #include "can.h"
+#include "paper.h"
 
 //仕分け機械
 #include "incinerator.h"
+#include "pressmachine.h"
 
 //UI
 #include "score_bar.h"
@@ -27,15 +29,16 @@ CGame::CGame(CManager* p) :CScene(p){
 
 	//仕分け機械生成
 	base.push_back(make_unique<CIncinerator>());
+	base.push_back(make_unique<CPressmachine>());
 
 	Point pos; int w, h;
 	//壁生成
 	{
-		pos.x = 250; pos.y = 200; w = 10; h = WINDOW_HEIGHT - pos.y;
+		pos.x = 250; pos.y = 200; w = 30; h = WINDOW_HEIGHT - pos.y;
 		base.push_back(make_unique<CWall>(pos,w,h));
-		pos.x = 580; pos.y = 200; w = 10; h = WINDOW_HEIGHT - pos.y;
+		pos.x = 580; pos.y = 200; w = 30; h = WINDOW_HEIGHT - pos.y;
 		base.push_back(make_unique<CWall>(pos, w, h));
-		pos.x = 850; pos.y = 0; w = 10; h = WINDOW_HEIGHT - pos.y;
+		pos.x = 850; pos.y = 0; w = 30; h = WINDOW_HEIGHT - pos.y;
 		base.push_back(make_unique<CWall>(pos, w, h));
 		pos.x = 0; pos.y = WINDOW_HEIGHT - 10; w = 250; h = 10;
 		base.push_back(make_unique<CWall>(pos, w, h));
@@ -45,20 +48,26 @@ CGame::CGame(CManager* p) :CScene(p){
 		base.push_back(make_unique<CWall>(pos, w, h));
 	}
 
-	//オブジェクト生成(仮)
-	//base.push_back(make_unique<CObject>(0));
-	//base.push_back(make_unique<CObject>(1));
-
 	//オブジェクト生成
 	pos.x = WINDOW_WIDTH / 2 - 200;
 	pos.y = WINDOW_HEIGHT - 100;
-	base.push_back(make_unique<CCan>(pos));
-	pos.x += 32;
-	base.push_back(make_unique<CCan>(pos));
-	pos.x += 32;
-	base.push_back(make_unique<CCan>(pos));
-	pos.x += 32;
-	base.push_back(make_unique<CCan>(pos));
+
+	//for (int j = 0; j < 10; j++)
+	//{
+	//	for (int i = 0; i < 4; i++)
+	//	{
+	//		if(j < 0)
+	//		base.push_back(make_unique<CCan>(pos));
+	//		else
+	//		base.push_back(make_unique<CPaper>(pos));
+
+	//		pos.x += 32;
+	//	}
+	//	pos.y -= 32;
+	//	pos.x -= 32 * 4;
+	//}
+
+
 
 	//UI生成
 	pos = {1000,250};
@@ -83,9 +92,11 @@ int CGame::UpDate(){
 			break;
 		}
 
+
 	//オブジェクト追加処理
 	for (auto& obj : add_list)
 		base.push_back(move(obj));
+
 
 	//当たり判定関数
 	hitchecker->CheckerUpdate(base);

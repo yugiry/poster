@@ -2,9 +2,10 @@
 #include "incinerator.h"
 #include "function.h"
 
+
 CIncinerator::CIncinerator()
 {
-	pos.x = 590;
+	pos.x = 640;
 	pos.y = 550;
 	image = LoadGraph("image\\Fire.png");
 	ImgWidth = 260;

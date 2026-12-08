@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\crane.obj",
+            "outputs": [
+                "x64\\Debug\\crane.h_9786EBADE5E068DC.ifc.dt.module.json",
+                "x64\\Debug\\crane.h_9786EBADE5E068DC.ifc.dt.d.json",
+                "x64\\Debug\\crane.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "C:\\Users\\GA3\\Desktop\\クレーンゲーム\\Trush_shooting\\Trush_shooting\\crane.h",
+                    "source-path": "c:\\users\\ga3\\desktop\\クレーンゲーム\\trush_shooting\\trush_shooting\\crane.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

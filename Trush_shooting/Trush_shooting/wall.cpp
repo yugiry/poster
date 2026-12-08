@@ -65,4 +65,11 @@ int CWall::Action(const ObjList& base,ObjList& add_base)
 void CWall::Draw()
 {
 	DrawBox(dpos.x, dpos.y, dpos.x + ImgWidth, dpos.y + ImgHeight, GetColor(100, 100, 100), true);
+	DrawCircle(pos.x, pos.y, 4, 0xff0000, true);
+	for (int i = 0; i < tri.size(); i++)
+	{
+		DrawLine(tri[i].vertex[0].x, tri[i].vertex[0].y, tri[i].vertex[1].x, tri[i].vertex[1].y, 0xffffff, true);
+		DrawLine(tri[i].vertex[1].x, tri[i].vertex[1].y, tri[i].vertex[2].x, tri[i].vertex[2].y, 0xffffff, true);
+		DrawLine(tri[i].vertex[2].x, tri[i].vertex[2].y, tri[i].vertex[0].x, tri[i].vertex[0].y, 0xffffff, true);
+	}
 }

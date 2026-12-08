@@ -172,10 +172,13 @@
     <ClInclude Include="objChar.h" />
     <ClInclude Include="object.h" />
     <ClInclude Include="objID.h" />
+    <ClInclude Include="paper.h" />
+    <ClInclude Include="pressmachine.h" />
     <ClInclude Include="result.h" />
     <ClInclude Include="Scene_Base.h" />
     <ClInclude Include="Scene_Manager.h" />
     <ClInclude Include="score_bar.h" />
+    <ClInclude Include="scrap.h" />
     <ClInclude Include="title.h" />
     <ClInclude Include="wall.h" />
   </ItemGroup>
@@ -196,8 +199,11 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Myfunction.cpp" />
     <ClCompile Include="object.cpp" />
+    <ClCompile Include="paper.cpp" />
+    <ClCompile Include="pressmachine.cpp" />
     <ClCompile Include="result.cpp" />
     <ClCompile Include="score_bar.cpp" />
+    <ClCompile Include="scrap.cpp" />
     <ClCompile Include="title.cpp" />
     <ClCompile Include="wall.cpp" />
   </ItemGroup>
