@@ -71,7 +71,7 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 
 	_poly->angular_velocity *= std::exp(-_poly->rc);//ゆっくり減衰させる
 	_poly->tork *= std::exp(-_poly->rc / 25);//ゆっくり減衰させる
-	_poly->angular_add_velocity *= std::exp(-_poly->rc / 25);//ゆっくり減衰させる
+	_poly->angular_add_velocity *= std::exp(-_poly->rc / 5);//ゆっくり減衰させる
 
 
 	if (std::fabs(_poly->tork) < 0.01f)//範囲内なら0とする
@@ -270,8 +270,8 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 			//押し戻す量を成分毎に設定
 			Vector pushback =
 			{
-				axis_result.x * min_overlap,
-				axis_result.y * min_overlap*2.0f
+				axis_result.x * min_overlap * 3.0f,
+				axis_result.y * min_overlap
 			};
 
 			float vn = _poly->vec.x * axis_result.x + _poly->vec.y * axis_result.y;
@@ -328,7 +328,7 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 					{
 						//衝突者側
 						_poly->angular_velocity =
-							((r.x * impulse.y - r.y * impulse.x) * _poly->inv_inertia) / 0.5f;
+							((r.x * impulse.y - r.y * impulse.x) * _poly->inv_inertia) * 3.0f;
 
 					}
 
@@ -661,7 +661,7 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 			//押し戻す量を成分毎に設定
 			Vector pushback =
 			{
-				axis_result.x * min_overlap * 0.1f,
+				axis_result.x * min_overlap / 3,
 				axis_result.y * min_overlap
 			};
 
@@ -708,7 +708,7 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 					_poly1->mass + rCrossN * rCrossN * _poly1->inv_inertia;
 
 				// 壁に向かっている時だけ衝突の力積を与える
-										// _poly->rc は反発係数（0〜1）を想定
+				// _poly->rc は反発係数（0〜1）を想定
 				const float impulseMagnitude =
 					-(1.0f + _poly1->rc) * velocityAlongNormal / denominator;
 
@@ -724,10 +724,10 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 					{
 						//衝突者側
 						_poly1->angular_velocity =
-							((r.x * impulse.y - r.y * impulse.x) * _poly1->inv_inertia) / 0.5f;
+							((r.x * impulse.y - r.y * impulse.x) * _poly1->inv_inertia) / 0.3f;
 						//接触者側
 						_poly2->angular_velocity =
-							((r.x * impulse.y - r.y * impulse.x) * _poly1->inv_inertia) / 0.5f;
+							((r.x * impulse.y - r.y * impulse.x) * _poly1->inv_inertia) / 0.3f;
 					}
 
 					//速度の超過を防ぐ

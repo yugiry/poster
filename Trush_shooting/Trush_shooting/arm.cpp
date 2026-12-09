@@ -9,6 +9,7 @@ CArm::CArm(Point p)
 	ImgHeight = 32;
 
 	vec.y = ImgHeight;
+	ID = (int)ObjID::ARM;
 }
 
 int CArm::Action(const ObjList& base, ObjList& add_list)

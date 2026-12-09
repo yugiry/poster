@@ -180,17 +180,7 @@ int CCrane::Action(const ObjList& base, ObjList& add_base)
 					arm_state = CLOSE;
 					break;
 				}
-				//if ((*i)->radius == -1)
-				//{
 
-				//}
-				//else if ((*i)->radius > 0)
-				//{
-				//	if (HitCheck_Box_Circle((*i).get(), this, (*i)->radius))
-				//	{
-				//		break;
-				//	}
-				//}
 			}
 		}
 		//プラスティック
