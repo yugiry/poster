@@ -361,6 +361,7 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 
 					if (_poly->vec.y < 1.0f && _poly->vec.y > -1.0f)
 					{
+
 						//_wallのvertex1を見る
 						Vector d_a = Sub_Point_Point(_wall->tri[polygon2].vertex[1], _poly->tri[polygon2].vertex[0]);
 						//_wallのvertex2を見る
@@ -686,15 +687,15 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 					_poly1->vec.y - _poly1->angular_velocity * r.x
 				};
 				_poly1->vec.x -=
-					(1.0f + _poly1->rc) * vec_refrection * axis_result.x;
+					(0.4f + _poly1->rc) * vec_refrection * axis_result.x;
 
 				_poly1->vec.y -=
-					(1.0f + _poly1->rc) * vec_refrection * axis_result.y;
-				_poly2->vec.x +=
-					(1.0f + _poly1->rc) * vec_refrection * axis_result.x;
+					(0.4f + _poly1->rc) * vec_refrection * axis_result.y;
+				/*_poly2->vec.x +=
+					(_poly2->rc) * vec_refrection * axis_result.x;
 
 				_poly2->vec.y +=
-					(1.0f + _poly1->rc) * vec_refrection * axis_result.y;
+					( _poly2->rc) * vec_refrection * axis_result.y;*/
 
 				//速度方向
 				const float velocityAlongNormal =
