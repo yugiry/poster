@@ -4,8 +4,10 @@
 class CArm :public BaseVector
 {
 public:
-	CArm(Point);
+	CArm(Point, bool);
 
 	int Action(const ObjList&, ObjList&);
 	void Draw();
+
+	bool LR_check{ false };
 };

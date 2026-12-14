@@ -20,7 +20,6 @@
 //UI
 #include "score_bar.h"
 
-
 //コンストラクタ
 CGame::CGame(CManager* p) :CScene(p){
 
@@ -85,13 +84,12 @@ int CGame::UpDate(){
 		switch (obj->Action(base, add_list))
 		{
 		case 1://正しい
-			G_SCORE++;
+			G_SCORE += 10;
 			break;
 		case 2://間違い
-			G_SCORE--;
+			G_SCORE -= 5;
 			break;
 		}
-
 
 	//オブジェクト追加処理
 	for (auto& obj : add_list)
@@ -109,6 +107,10 @@ int CGame::UpDate(){
 
 	if (CheckHitKey(KEY_INPUT_Y)) {
 		manager->Scene_Change(make_unique<CResult>(manager,false));
+		return 0;
+	}
+	if (CheckHitKey(KEY_INPUT_T)) {
+		manager->Scene_Change(make_unique<CResult>(manager, true));
 		return 0;
 	}
 	return 0;

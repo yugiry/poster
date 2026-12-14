@@ -10,12 +10,14 @@ constexpr bool CLOSE = false;	//アームが閉じている
 
 CCrane::CCrane()
 {
+	img = LoadGraph("image\\crane.png");
+
 	//アームの初期位置
 	pos.x = 0;
 	pos.y = 20;
 	//アームの画像サイズ
 	ImgWidth = 64;
-	ImgHeight = 48;
+	ImgHeight = 32;
 
 	arm_state = CLOSE;
 
@@ -27,15 +29,14 @@ CCrane::CCrane()
 
 	pri = 1;
 	Point p;
-	p.x = pos.x + 8; p.y = pos.y + ImgHeight;
-	Larm = new CArm(p);
+	p.x = pos.x - 8; p.y = pos.y + ImgHeight / 2;
+	Larm = new CArm(p,false);
 	p.x = pos.x + ImgWidth - 8;
-	Rarm = new CArm(p);
+	Rarm = new CArm(p,true);
 }
 
 int CCrane::Action(const ObjList& base, ObjList& add_base) 
 {
-
 	Point p;
 	p.x = WINDOW_WIDTH / 2 - 200;
 	p.y = 120;
@@ -152,7 +153,7 @@ int CCrane::Action(const ObjList& base, ObjList& add_base)
 		{
 			if ((*i)->ID == (int)ObjID::BURNABLE)
 			{
-				if (HitCheck_Box_Circle((*i).get(), this, (*i)->radius))
+				if (HitCheck_Box((*i).get(), this))
 				{
 					arm_down = false;
 					move_time = GRAP_TIME;
@@ -215,10 +216,10 @@ int CCrane::Action(const ObjList& base, ObjList& add_base)
 	if (pos.x < 0)pos.x = 0;
 	if (pos.x > WINDOW_WIDTH - ImgWidth)pos.x = WINDOW_WIDTH - ImgWidth;
 
-	Larm->pos.x = pos.x + 8;
-	Larm->pos.y = pos.y + ImgHeight;
+	Larm->pos.x = pos.x - 8;
+	Larm->pos.y = pos.y + ImgHeight * 3 / 4;
 	Rarm->pos.x = pos.x + ImgWidth - 8;
-	Rarm->pos.y = pos.y + ImgHeight;
+	Rarm->pos.y = pos.y + ImgHeight * 3 / 4;
 
 	Larm->Action(base, add_base);
 	Rarm->Action(base, add_base);
@@ -228,7 +229,8 @@ int CCrane::Action(const ObjList& base, ObjList& add_base)
 
 void CCrane::Draw()
 {
-	DrawBox(pos.x, pos.y, pos.x + ImgWidth, pos.y + ImgHeight, GetColor(255, 0, 0), true);
 	Larm->Draw();
 	Rarm->Draw();
+	//DrawBox(pos.x, pos.y, pos.x + ImgWidth, pos.y + ImgHeight, GetColor(255, 0, 0), true);
+	DrawGraph(pos.x, pos.y, img, true);
 }
