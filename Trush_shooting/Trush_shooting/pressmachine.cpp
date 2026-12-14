@@ -14,7 +14,7 @@ CPressmachine::CPressmachine()
 	ImgHeight = 20;
 
 	Top.x = Bottom.x = 0;
-	Top.y = 400; Bottom.y = 570;
+	Top.y = 400; Bottom.y = WINDOW_HEIGHT;
 
 	Thit_Size.x = 250; Thit_Size.y = 20;
 	Bhit_Size.x = 250; Bhit_Size.y = 20;
@@ -88,6 +88,7 @@ int CPressmachine::Action(const ObjList& base,ObjList& add_base)
 		can_press = false;
 		reverse = false;
 		bottom_hit = false;
+		press_start = false;
 		pos.y = 100;
 	}
 
@@ -107,5 +108,5 @@ void CPressmachine::Draw()
 	DrawGraph(Bottom.x, Bottom.y, img, true);
 
 	if (press_start)
-		DrawGraph(Top.x, Top.y, img, true);
+		DrawGraph(pos.x, pos.y, img, true);
 }
