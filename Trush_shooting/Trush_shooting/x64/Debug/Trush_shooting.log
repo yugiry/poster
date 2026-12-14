@@ -1,117 +1,43 @@
 ﻿  モジュール依存関係のソースをスキャンしています...
-  hitchecker.cpp
-C:\dxlib\DxLib.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
+  pressmachine.cpp
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\objBase.h(29,7): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+  (ソース ファイル 'pressmachine.cpp' をコンパイルしています)
   
-C:\dxlib\DxCompileConfig.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\objBase.h(29,4): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+  (ソース ファイル 'pressmachine.cpp' をコンパイルしています)
   
-C:\dxlib\DxDataType.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(37,114): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(37,98): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(37,90): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(37,77): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(45,103): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(45,87): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(45,72): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(45,62): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(57,108): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(57,92): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(57,84): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(57,71): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(67,91): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(67,78): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(67,58): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(67,48): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(107,28): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(107,18): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(110,23): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(110,16): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\include\memory(3465,56): warning C4244: '引数': '_Ty' から 'int' への変換です。データが失われる可能性があります。
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\include\memory(3465,56): warning C4244:         with
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\include\memory(3465,56): warning C4244:         [
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\include\memory(3465,56): warning C4244:             _Ty=float
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\include\memory(3465,56): warning C4244:         ]
+  (ソース ファイル 'pressmachine.cpp' をコンパイルしています)
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\include\memory(3465,56):
+      テンプレートインスタンス化コンテキスト (最初に最も古いもの) は
+          C:\Users\takum\Desktop\Phys\Trush_shooting\Trush_shooting\pressmachine.cpp(75,23):
+          コンパイル対象の関数 テンプレート インスタンス化 'std::unique_ptr<CHitobj,std::default_delete<CHitobj>> std::make_unique<CHitobj,Point&,Vector&,float&,float,int,int,0>(Point &,Vector &,float &,float &&,int &&,int &&)' のリファレンスを確認してください
   
-C:\dxlib\DxCompileConfig.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\include\memory(3465,56): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
+  (ソース ファイル 'pressmachine.cpp' をコンパイルしています)
   
-C:\dxlib\DxDataTypeWin.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxCompileConfig.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxDataTypeWin.h(443,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxDataTypeWin.h(1089,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(406,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(803,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(1328,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(1842,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxFunctionWin.h(1,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxFunctionWin.h(155,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxFunctionWin.h(337,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(2183,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(2377,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(2572,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(2716,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(2821,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(2954,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(3064,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(3242,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(3381,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(3544,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(3735,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(3844,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(3931,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(4080,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(4586,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(4750,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(4917,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(5069,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(5258,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(5396,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\dxlib\DxLib.h(5581,1): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\Users\GA3\Desktop\Phys\Trush_shooting\Trush_shooting\objBase.h(29,7): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-C:\Users\GA3\Desktop\Phys\Trush_shooting\Trush_shooting\objBase.h(29,4): warning C4244: '引数': 'float' から 'int' への変換です。データが失われる可能性があります。
-  (ソース ファイル 'hitchecker.cpp' をコンパイルしています)
-  
-  Trush_shooting.vcxproj -> C:\Users\GA3\Desktop\Phys\Trush_shooting\x64\Debug\Trush_shooting.exe
+  Trush_shooting.vcxproj -> C:\Users\takum\Desktop\Phys\Trush_shooting\x64\Debug\Trush_shooting.exe

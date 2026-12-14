@@ -21,4 +21,5 @@ public:
 	Vector Bhit_Size{ 0,0 };
 	Point Top{ 0,0 };
 	Vector Thit_Size{ 0,0 };
+	int image{-1};
 };

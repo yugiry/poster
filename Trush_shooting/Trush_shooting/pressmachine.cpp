@@ -6,6 +6,7 @@
 
 CPressmachine::CPressmachine()
 {
+	img = LoadGraph("image\\Pressmacine.png");
 	pos.x = 0;
 	pos.y = 100;
 
@@ -100,10 +101,11 @@ int CPressmachine::Action(const ObjList& base,ObjList& add_base)
 
 void CPressmachine::Draw()
 {
-	DrawBox(Top.x, Top.y, Top.x + Thit_Size.x, Top.y + Thit_Size.y, GetColor(255, 0, 0), false);
-
-	DrawBox(Bottom.x, Bottom.y, Bottom.x + Bhit_Size.x, Bottom.y + Bhit_Size.y, GetColor(255, 0, 0), false);
+	//ìVà‰
+	//DrawGraph(Top.x, Top.y, img, true);
+	//è∞
+	DrawGraph(Bottom.x, Bottom.y, img, true);
 
 	if (press_start)
-		DrawBox(pos.x, pos.y, pos.x + ImgWidth, pos.y + ImgHeight, GetColor(0, 0, 255), false);
+		DrawGraph(Top.x, Top.y, img, true);
 }
