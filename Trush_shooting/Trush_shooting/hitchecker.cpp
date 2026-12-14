@@ -452,6 +452,12 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 	if ((int)_poly2->angle % 90 == 0)
 		_poly2->cliff_dir = 0;
 
+	//各加速度をトルクの量/抵抗で計算
+	_poly1->angular_add_velocity = (-_poly1->tork / _poly1->inv_inertia) * (_poly1->vec.y * 0.005f);
+
+	//こちらは反転させた値で設定する
+	_poly2->angular_add_velocity = (+_poly2->tork / _poly2->inv_inertia) * (_poly2->vec.y * 0.005f);
+
 	//停止時の回転挙動を設定する
 	if (_poly1->vec.y < 1.0f && _poly1->vec.y > -1.0f && _poly1->cliff_dir == 0)
 	{
@@ -662,7 +668,7 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 			//押し戻す量を成分毎に設定
 			Vector pushback =
 			{
-				axis_result.x * min_overlap / 3,
+				axis_result.x * min_overlap /2,
 				axis_result.y * min_overlap
 			};
 
@@ -674,7 +680,7 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 				_poly1->vec.y * axis_result.y;
 
 			//反射が-の時
-			if (vec_refrection < 0.0f)
+			//if (vec_refrection < 0.0f)
 			{
 				//近似してその差を計算
 				//接触点から物体の中心点までの距離
@@ -687,10 +693,10 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 					_poly1->vec.y - _poly1->angular_velocity * r.x
 				};
 				_poly1->vec.x -=
-					(0.4f + _poly1->rc) * vec_refrection * axis_result.x;
+					(0.8f + _poly1->rc) * vec_refrection * axis_result.x;
 
 				_poly1->vec.y -=
-					(0.4f + _poly1->rc) * vec_refrection * axis_result.y;
+					(1.2f + _poly1->rc) * vec_refrection * axis_result.y;
 				/*_poly2->vec.x +=
 					(_poly2->rc) * vec_refrection * axis_result.x;
 
@@ -748,33 +754,34 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 					{
 						float a = _poly1->inertia * _poly1->angular_velocity * _poly1->mass;
 
-						if (contact.x < _poly2->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x ||
-							contact.x > _poly2->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x)
+						if (fabs(a) > 0.5f)
 						{
-							_poly1->tork = -fabs(a);
-						}
-						else if (contact.x < _poly2->tri[polygon2].vertex[1].x && contact.x > _poly1->pos.x ||
-							contact.x > _poly2->tri[polygon2].vertex[1].x && contact.x > _poly1->pos.x)
-						{
-							_poly1->tork = fabs(a);
-						}
+							if (contact.x < _poly2->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x ||
+								contact.x > _poly2->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x)
+							{
+								_poly1->tork = -fabs(a);
+							}
+							else if (contact.x < _poly2->tri[polygon2].vertex[1].x && contact.x > _poly1->pos.x ||
+								contact.x > _poly2->tri[polygon2].vertex[1].x && contact.x > _poly1->pos.x)
+							{
+								_poly1->tork = fabs(a);
+							}
 
-						float b = _poly2->inertia * _poly2->angular_velocity * _poly2->mass;
+							float b = _poly2->inertia * _poly2->angular_velocity * _poly2->mass;
 
-						if (contact.x < _poly1->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x ||
-							contact.x > _poly1->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x)
-						{
-							_poly2->tork = -fabs(b);
-						}
-						else if (contact.x < _poly2->tri[polygon2].vertex[1].x && contact.x > _poly2->pos.x ||
-							contact.x > _poly2->tri[polygon2].vertex[1].x && contact.x > _poly2->pos.x)
-						{
-							_poly2->tork = fabs(b);
+							if (contact.x < _poly1->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x ||
+								contact.x > _poly1->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x)
+							{
+								_poly2->tork = -fabs(b);
+							}
+							else if (contact.x < _poly2->tri[polygon2].vertex[1].x && contact.x > _poly2->pos.x ||
+								contact.x > _poly2->tri[polygon2].vertex[1].x && contact.x > _poly2->pos.x)
+							{
+								_poly2->tork = fabs(b);
+							}
 						}
 					}
-
 					//静止状態で、_polyのx座標が_wallの頂点1,2間以外にある場合回転させる
-
 					if (_poly1->vec.y < 1.0f && _poly1->vec.y > -1.0f)
 					{
 						//_wallのvertex1を見る
@@ -808,11 +815,7 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 						}
 					}
 				}
-				//各加速度をトルクの量/抵抗で計算
-				_poly1->angular_add_velocity = (-_poly1->tork / _poly1->inv_inertia) * (_poly1->vec.y * 0.005f);
 
-				//こちらは反転させた値で設定する
-				_poly2->angular_add_velocity = (+_poly2->tork / _poly2->inv_inertia) * (_poly2->vec.y * 0.005f);
 			}
 			UpDateVertexPosition_Object(_poly1, pushback);
 			//反転させる
