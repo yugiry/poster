@@ -5,6 +5,7 @@ enum class ObjID {
 	CIRCLE,
 	WALL,
 	GDELETE,
+	CLANE,
 	ARM,
 	INCINERATOR,
 	PRESSMACHINE,

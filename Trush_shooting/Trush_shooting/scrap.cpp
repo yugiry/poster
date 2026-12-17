@@ -7,12 +7,13 @@ CScrap::CScrap(Point p)
 	pos = p;
 
 	ImgWidth = 230;
-	ImgHeight = 100;
+	ImgHeight = 40;
 
 	ID = (int)ObjID::SCRAP;
+
 }
 
-int CScrap::Action(const ObjList& base,ObjList& add_base)
+int CScrap::Action(const ObjList& base, ObjList& add_base)
 {
 	vec.y += g;
 

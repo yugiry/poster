@@ -3,21 +3,23 @@
 #include "function.h"
 #include "hitobj.h"
 #include "scrap.h"
+#include "wall.h"
 
-CPressmachine::CPressmachine()
+CPressmachine::CPressmachine(CWall& _wall)
 {
 	img = LoadGraph("image\\Pressmacine.png");
 	pos.x = 0;
 	pos.y = 100;
-
+	//wall_obj& _wall;
 	ImgWidth = 250;
 	ImgHeight = 20;
 
 	Top.x = Bottom.x = 0;
-	Top.y = 400; Bottom.y = WINDOW_HEIGHT;
+	Top.y = 400; Bottom.y = WINDOW_HEIGHT-ImgHeight;
 
 	Thit_Size.x = 250; Thit_Size.y = 20;
 	Bhit_Size.x = 250; Bhit_Size.y = 20;
+	is_create = true;//最初は生成済みのため、true
 }
 
 int CPressmachine::Action(const ObjList& base,ObjList& add_base)
@@ -40,13 +42,14 @@ int CPressmachine::Action(const ObjList& base,ObjList& add_base)
 				}
 			}
 
-			if ((*i)->ID == (int)ObjID::SCRAP)
+			if ((*i)->ID == (int)ObjID::WALL)
 			{
 				if (HitCheck_Box(pos.x, pos.y, (*i)->pos.x, (*i)->pos.y, ImgWidth, ImgHeight, (*i)->ImgWidth, (*i)->ImgHeight))
 				{
 					reverse = true;
 					more_press = false;
 					vec.y = 0;
+					wall_obj = dynamic_cast<CWall*>((*i).get());
 				}
 			}
 		}
@@ -92,10 +95,44 @@ int CPressmachine::Action(const ObjList& base,ObjList& add_base)
 		pos.y = 100;
 	}
 
+	if (reverse && pos.y < 300 && pos.y > WINDOW_WIDTH - 100)
+	{
+		floor_delete = true;
+	}
+
 	pos.y += vec.y;
 
 	if (!bottom_hit)can_press = false;
 	bottom_hit = false;
+
+	if (floor_delete)
+	{
+		delete_timer++;//削除タイマーを起動
+
+		if (delete_timer > delete_timer_max)
+		{
+			delete_timer = 0;
+			floor_delete = false;
+		}
+		//床を削除
+		if (wall_obj)
+		{
+			wall_obj->FLAG = false;
+			wall_obj = nullptr;
+			is_create = false;
+		}
+	}
+	else
+	{
+		if (!is_create)
+		{
+			//新しい床を生成
+			Point p;int w;int h;
+			p.x = 0; p.y = WINDOW_HEIGHT - 10; w = 250; h = 10;
+			add_base.push_back(make_unique<CWall>(p,w,h));
+			is_create = true;
+		}
+	}
 
 	return 0;
 }
@@ -105,7 +142,7 @@ void CPressmachine::Draw()
 	//天井
 	//DrawGraph(Top.x, Top.y, img, true);
 	//床
-	DrawGraph(Bottom.x, Bottom.y, img, true);
+	//DrawGraph(Bottom.x, Bottom.y, img, true);
 
 	if (press_start)
 		DrawGraph(pos.x, pos.y, img, true);

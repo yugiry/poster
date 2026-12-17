@@ -20,6 +20,7 @@ CCrane::CCrane()
 	ImgHeight = 32;
 
 	arm_state = CLOSE;
+	ID = (int)ObjID::CLANE;
 
 	//ボタンが押されているか判定の初期化
 	for (int i = 0; i < HBEND; i++)
@@ -37,13 +38,7 @@ CCrane::CCrane()
 
 int CCrane::Action(const ObjList& base, ObjList& add_base) 
 {
-	Point p;
-	p.x = WINDOW_WIDTH / 2 - 200;
-	p.y = 120;
-	if (CheckHitKey(KEY_INPUT_1))
-		add_base.push_back(make_unique<CCan>(p));
-	if (CheckHitKey(KEY_INPUT_2))
-		add_base.push_back(make_unique<CPaper>(p));
+
 	//アームが閉まっている時
 	if (arm_state == CLOSE)
 	{
@@ -101,12 +96,14 @@ int CCrane::Action(const ObjList& base, ObjList& add_base)
 		arm_open = 30;
 		Click_Check[F] = true;
 	}
+
 	//アームを開く
 	if (CheckHitKey(KEY_INPUT_U) && !Click_Check[R])
 	{
 		arm_open = 30;
 		Click_Check[R] = true;
 	}
+
 
 	//アームが下がっていない時
 	if (!arm_down && pos.y <= 20 && move_time < 0 && arm_open < 0)
@@ -115,23 +112,37 @@ int CCrane::Action(const ObjList& base, ObjList& add_base)
 		if (CheckHitKey(KEY_INPUT_A) && !Click_Check[A])
 		{
 			vec.x = -3.0f;
+			IsMove = true;
+		}
+		else
+		{
+			IsMove = false;
 		}
 		if (CheckHitKey(KEY_INPUT_D) && !Click_Check[D])
 		{
 			vec.x = 3.0f;
+			IsMove = true;
+		}
+		else
+		{
+			IsMove = false;
 		}
 	}
 
 	//アームを下げる
 	if (arm_down)
 	{
+		IsMove = true;
 		vec.y = 4.0f;
 	}
+
 	//アームをあげる
 	if (!arm_down && pos.y > 20 && move_time < 0)
 	{
+		IsMove = true;
 		vec.y = -4.0f;
 	}
+
 
 	//当たり判定
 	for (auto i = base.begin(); i != base.end(); i++)
@@ -231,6 +242,5 @@ void CCrane::Draw()
 {
 	Larm->Draw();
 	Rarm->Draw();
-	//DrawBox(pos.x, pos.y, pos.x + ImgWidth, pos.y + ImgHeight, GetColor(255, 0, 0), true);
 	DrawGraph(pos.x, pos.y, img, true);
 }

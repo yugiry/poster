@@ -84,9 +84,12 @@ int CHitobj::Action(const ObjList& base,ObjList& add_base)
 	{
 		for (auto i = base.begin(); i != base.end(); i++)
 		{
-			if ((*i)->ID == (int)ObjID::BURNABLE || (*i)->ID == (int)ObjID::CRUMB || (*i)->ID == (int)ObjID::PLASTIC)
+			if (HitCheck_Box(this, (*i).get()))
 			{
-				(*i)->FLAG = false;
+				if ((*i)->ID == (int)ObjID::BURNABLE || (*i)->ID == (int)ObjID::CRUMB || (*i)->ID == (int)ObjID::PLASTIC)
+				{
+					(*i)->FLAG = false;
+				}
 			}
 		}
 	}

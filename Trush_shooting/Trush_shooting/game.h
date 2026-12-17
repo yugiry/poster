@@ -5,9 +5,20 @@
 #include "CCamera.h"
 #include "hitchecker.h"
 
+
+
+//ゴミの最大個数
+const int TRASH_MAX_COUNT{20};
+
 class CGame :public CScene
 {
 private:
+	int trash_count{-1};//ゴミの個数
+	int trash_max_pop{ 5 };//一度に出せるゴミの数
+	float trash_pop_timer{0.0f};//ゴミが出現するまでの時間
+	Point trash_pop_point{ WINDOW_WIDTH / 2 - 200 , 200};//ゴミの出現ポイント
+	float trash_pop_max_timer{ 600.0f};//ゴミを出すまでの最大時間//初期時間10秒
+
 public:
 	//オブジェクト
 	ObjList base;

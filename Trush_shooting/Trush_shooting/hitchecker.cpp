@@ -67,11 +67,9 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 	else if (_poly->angle > 360)
 		_poly->angle = 1;
 
-
-
 	_poly->angular_velocity *= std::exp(-_poly->rc);//ゆっくり減衰させる
 	_poly->tork *= std::exp(-_poly->rc / 25);//ゆっくり減衰させる
-	_poly->angular_add_velocity *= std::exp(-_poly->rc / 5);//ゆっくり減衰させる
+	_poly->angular_add_velocity *= std::exp(-_poly->rc);//ゆっくり減衰させる
 
 
 	if (std::fabs(_poly->tork) < 0.01f)//範囲内なら0とする
@@ -295,10 +293,10 @@ void HitChecker::HitCheck_PW_Axis(BaseVector* _poly, BaseVector* _wall)
 					_poly->vec.y - _poly->angular_velocity * r.x
 				};
 				_poly->vec.x -=
-					(1.0f + _poly->rc) * vec_refrection * axis_result.x;
+					(0.8f +_poly->rc) * vec_refrection * axis_result.x;
 
 				_poly->vec.y -=
-					(1.0f + _poly->rc) * vec_refrection * axis_result.y;
+					(1.0f +_poly->rc) * vec_refrection * axis_result.y;
 
 				//速度方向
 				const float velocityAlongNormal =
@@ -420,7 +418,7 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 	//DrawFormatString(0, 120, 0xffffff, "Tork : %f", _poly1->tork);//トルク量表示
 	//DrawFormatString(0, 140, 0xffffff, "isCliff : %d", _poly1->cliff_dir);//トルク量表示
 
-	//DrawCircle(contact.x, contact.y, 6, 0x00ff00, true);
+	DrawCircle(contact.x, contact.y, 6, 0x00ff00, true);
 
 	//角度を0から360の範囲に設定
 	if (_poly1->angle < 0)
@@ -442,66 +440,89 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 	_poly2->tork *= std::exp(-_poly2->rc / 25);//ゆっくり減衰させる
 	_poly2->angular_add_velocity *= std::exp(-_poly2->rc / 25);//ゆっくり減衰させる
 
-	if (std::fabs(_poly1->tork) < 0.01f)//範囲内なら0とする
-		_poly1->tork = 0.0f;
-	if ((int)_poly1->angle % 90 == 0)
-		_poly1->cliff_dir = 0;
+	chain_hit_timer++;
 
-	if (std::fabs(_poly2->tork) < 0.01f)//範囲内なら0とする
-		_poly2->tork = 0.0f;
-	if ((int)_poly2->angle % 90 == 0)
-		_poly2->cliff_dir = 0;
+	//連続接触タイマーを制御
+	if (chain_hit_timer > CHAIN_HIT_MAX_TIMER)
+		chain_hit_timer = CHAIN_HIT_MAX_TIMER;
 
-	//各加速度をトルクの量/抵抗で計算
-	_poly1->angular_add_velocity = (-_poly1->tork / _poly1->inv_inertia) * (_poly1->vec.y * 0.005f);
-
-	//こちらは反転させた値で設定する
-	_poly2->angular_add_velocity = (+_poly2->tork / _poly2->inv_inertia) * (_poly2->vec.y * 0.005f);
-
-	//停止時の回転挙動を設定する
-	if (_poly1->vec.y < 1.0f && _poly1->vec.y > -1.0f && _poly1->cliff_dir == 0)
+	//_poly->isHitの値から連続接触までの時間を計測
+	if (_poly1->isHit)
 	{
-		int a = (int)_poly1->angle % 180;//余りを算出し挙動を設定
-
-		//角度的に負の方に傾く時
-		if (a >= 0 && a < 45 || a >= 90 && a < 135)
-			_poly1->angle--;
-		//角度的に正の方に傾くとき
-		else if (a >= 45 && a < 90 || a >= 135 && a < 180)
-			_poly1->angle++;
+		chain_hit_timer = 0;
 	}
-	else if (_poly1->vec.y < 1.0f && _poly1->vec.y > -1.0f && _poly1->cliff_dir == 1)
+	else
 	{
-		_poly1->angular_add_velocity = 1.0f;
-
-	}
-	else if (_poly1->vec.y < 1.0f && _poly1->vec.y > -1.0f && _poly1->cliff_dir == 2)
-	{
-		_poly1->angular_add_velocity = -1.0f;
+		chain_hit_timer++;
 	}
 
-	if (_poly2->vec.y < 1.0f && _poly2->vec.y > -1.0f && _poly2->cliff_dir == 0)
-	{
-		int a = (int)_poly2->angle % 180;//余りを算出し挙動を設定
 
-		//角度的に負の方に傾く時
-		if (a >= 0 && a < 45 || a >= 90 && a < 135)
-			_poly2->angle--;
-		//角度的に正の方に傾くとき
-		else if (a >= 45 && a < 90 || a >= 135 && a < 180)
-			_poly2->angle++;
-	}
-	else if (_poly2->vec.y < 1.0f && _poly2->vec.y > -1.0f && _poly2->cliff_dir == 1)
+	//連続接触タイマーが最低許容値より、大きい場合のみ回転挙動をさせる
+	if (chain_hit_timer > CHAIN_HIT_MIN_TIMER)
 	{
-		_poly2->angular_add_velocity = 1.0f;
 
+		if (std::fabs(_poly1->tork) < 0.01f)//範囲内なら0とする
+			_poly1->tork = 0.0f;
+		if ((int)_poly1->angle % 90 == 0)
+			_poly1->cliff_dir = 0;
+
+		if (std::fabs(_poly2->tork) < 0.01f)//範囲内なら0とする
+			_poly2->tork = 0.0f;
+		if ((int)_poly2->angle % 90 == 0)
+			_poly2->cliff_dir = 0;
+
+		//各加速度をトルクの量/抵抗で計算
+		_poly1->angular_add_velocity = (-_poly1->tork / _poly1->inv_inertia) * (_poly1->vec.y * 0.005f);
+
+		//こちらは反転させた値で設定する
+		_poly2->angular_add_velocity = (_poly2->tork / _poly2->inv_inertia) * (_poly2->vec.y * 0.005f);
+
+		//停止時の回転挙動を設定する
+		if (_poly1->vec.y < 1.0f && _poly1->vec.y > -1.0f && _poly1->cliff_dir == 0)
+		{
+			int a = (int)_poly1->angle % 180;//余りを算出し挙動を設定
+
+			//角度的に負の方に傾く時
+			if (a >= 0 && a < 45 || a >= 90 && a < 135)
+				_poly1->angle--;
+			//角度的に正の方に傾くとき
+			else if (a >= 45 && a < 90 || a >= 135 && a < 180)
+				_poly1->angle++;
+		}
+		else if (_poly1->vec.y < 1.0f && _poly1->vec.y > -1.0f && _poly1->cliff_dir == 1)
+		{
+			_poly1->angular_add_velocity = 1.0f;
+
+		}
+		else if (_poly1->vec.y < 1.0f && _poly1->vec.y > -1.0f && _poly1->cliff_dir == 2)
+		{
+			_poly1->angular_add_velocity = -1.0f;
+		}
+
+		if (_poly2->vec.y < 1.0f && _poly2->vec.y > -1.0f && _poly2->cliff_dir == 0)
+		{
+			int a = (int)_poly2->angle % 180;//余りを算出し挙動を設定
+
+			//角度的に負の方に傾く時
+			if (a >= 0 && a < 45 || a >= 90 && a < 135)
+				_poly2->angle--;
+			//角度的に正の方に傾くとき
+			else if (a >= 45 && a < 90 || a >= 135 && a < 180)
+				_poly2->angle++;
+		}
+		else if (_poly2->vec.y < 1.0f && _poly2->vec.y > -1.0f && _poly2->cliff_dir == 1)
+		{
+			_poly2->angular_add_velocity = 1.0f;
+
+		}
+		else if (_poly2->vec.y < 1.0f && _poly2->vec.y > -1.0f && _poly2->cliff_dir == 2)
+		{
+			_poly2->angular_add_velocity = -1.0f;
+		}
+
+		_poly1->angle += _poly1->angular_add_velocity;
+		_poly2->angle += _poly2->angular_add_velocity;
 	}
-	else if (_poly2->vec.y < 1.0f && _poly2->vec.y > -1.0f && _poly2->cliff_dir == 2)
-	{
-		_poly2->angular_add_velocity = -1.0f;
-	}
-	_poly1->angle += _poly1->angular_add_velocity;
-	_poly2->angle += _poly1->angular_add_velocity;
 
 	//_polyのポリゴン数
 	for (int polygon1 = 0; polygon1 < _poly1->tri.size(); polygon1++)
@@ -668,8 +689,8 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 			//押し戻す量を成分毎に設定
 			Vector pushback =
 			{
-				axis_result.x * min_overlap /2,
-				axis_result.y * min_overlap
+				axis_result.x * min_overlap / 2,
+				axis_result.y * min_overlap * 0.9
 			};
 
 			float vn = _poly1->vec.x * axis_result.x + _poly1->vec.y * axis_result.y;
@@ -693,15 +714,15 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 					_poly1->vec.y - _poly1->angular_velocity * r.x
 				};
 				_poly1->vec.x -=
-					(0.8f + _poly1->rc) * vec_refrection * axis_result.x;
+					(0.6f + _poly1->rc) * vec_refrection * axis_result.x;
 
 				_poly1->vec.y -=
-					(1.2f + _poly1->rc) * vec_refrection * axis_result.y;
-				/*_poly2->vec.x +=
-					(_poly2->rc) * vec_refrection * axis_result.x;
+					(0.9f + _poly1->rc) * vec_refrection * axis_result.y;
+				_poly2->vec.x +=
+					(0.3f -_poly2->rc) * vec_refrection * axis_result.x;
 
 				_poly2->vec.y +=
-					( _poly2->rc) * vec_refrection * axis_result.y;*/
+					(0.3f - _poly2->rc) * vec_refrection * axis_result.y;
 
 				//速度方向
 				const float velocityAlongNormal =
@@ -750,70 +771,75 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 							_poly2->angular_velocity = -1.0f;
 					}
 
-					//トルク(回転量)の計算（慣性モーメント×物体の）
+					if (chain_hit_timer > CHAIN_HIT_MIN_TIMER)
 					{
-						float a = _poly1->inertia * _poly1->angular_velocity * _poly1->mass;
-
-						if (fabs(a) > 0.5f)
+						//トルク(回転量)の計算（慣性モーメント×物体の）
 						{
-							if (contact.x < _poly2->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x ||
-								contact.x > _poly2->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x)
-							{
-								_poly1->tork = -fabs(a);
-							}
-							else if (contact.x < _poly2->tri[polygon2].vertex[1].x && contact.x > _poly1->pos.x ||
-								contact.x > _poly2->tri[polygon2].vertex[1].x && contact.x > _poly1->pos.x)
-							{
-								_poly1->tork = fabs(a);
-							}
+							float a = _poly1->inertia * _poly1->angular_velocity * _poly1->mass;
 
-							float b = _poly2->inertia * _poly2->angular_velocity * _poly2->mass;
+							if (fabs(a) > 0.5f)
+							{
+								if (contact.x < _poly2->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x ||
+									contact.x > _poly2->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x)
+								{
+									_poly1->tork = -fabs(a);
+								}
+								else if (contact.x < _poly2->tri[polygon2].vertex[1].x && contact.x > _poly1->pos.x ||
+									contact.x > _poly2->tri[polygon2].vertex[1].x && contact.x > _poly1->pos.x)
+								{
+									_poly1->tork = fabs(a);
+								}
 
-							if (contact.x < _poly1->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x ||
-								contact.x > _poly1->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x)
-							{
-								_poly2->tork = -fabs(b);
-							}
-							else if (contact.x < _poly2->tri[polygon2].vertex[1].x && contact.x > _poly2->pos.x ||
-								contact.x > _poly2->tri[polygon2].vertex[1].x && contact.x > _poly2->pos.x)
-							{
-								_poly2->tork = fabs(b);
+								float b = _poly2->inertia * _poly2->angular_velocity * _poly2->mass;
+
+								if (contact.x < _poly1->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x ||
+									contact.x > _poly1->tri[polygon2].vertex[1].x && contact.x < _poly1->pos.x)
+								{
+									_poly2->tork = -fabs(b);
+								}
+								else if (contact.x < _poly2->tri[polygon2].vertex[1].x && contact.x > _poly2->pos.x ||
+									contact.x > _poly2->tri[polygon2].vertex[1].x && contact.x > _poly2->pos.x)
+								{
+									_poly2->tork = fabs(b);
+								}
 							}
 						}
+						//静止状態で、_polyのx座標が_wallの頂点1,2間以外にある場合回転させる
+						if (_poly1->vec.y < 1.0f && _poly1->vec.y > -1.0f)
+						{
+							//_wallのvertex1を見る
+							Vector d_a = Sub_Point_Point(_poly2->tri[polygon2].vertex[1], _poly1->tri[polygon2].vertex[0]);
+							//_wallのvertex2を見る
+							Vector d_b = Sub_Point_Point(_poly2->tri[polygon2].vertex[2], _poly1->tri[polygon2].vertex[0]);
+
+							//それぞれのベクトル長さを出す
+							float d_size_a = Vector_Length(d_a);
+							float d_size_b = Vector_Length(d_b);
+
+							Point most_cloase_d{ 0,0 };
+							//比較:最近点を確定
+							//最近点と_polyのx座標を見て、_wallの範囲外にある場合各方向に回転させる
+							if (d_size_a < d_size_b)
+							{
+								most_cloase_d = _poly2->tri[polygon2].vertex[1];
+
+								if (most_cloase_d.x > _poly1->pos.x)
+								{
+									_poly1->cliff_dir = 1;
+								}
+							}
+							if (d_size_a > d_size_b)
+							{
+								most_cloase_d = _poly2->tri[polygon2].vertex[2];
+								if (most_cloase_d.x < _poly1->pos.x)
+								{
+									_poly1->cliff_dir = 2;
+								}
+							}
+						}
+
 					}
-					//静止状態で、_polyのx座標が_wallの頂点1,2間以外にある場合回転させる
-					if (_poly1->vec.y < 1.0f && _poly1->vec.y > -1.0f)
-					{
-						//_wallのvertex1を見る
-						Vector d_a = Sub_Point_Point(_poly2->tri[polygon2].vertex[1], _poly1->tri[polygon2].vertex[0]);
-						//_wallのvertex2を見る
-						Vector d_b = Sub_Point_Point(_poly2->tri[polygon2].vertex[2], _poly1->tri[polygon2].vertex[0]);
 
-						//それぞれのベクトル長さを出す
-						float d_size_a = Vector_Length(d_a);
-						float d_size_b = Vector_Length(d_b);
-
-						Point most_cloase_d{ 0,0 };
-						//比較:最近点を確定
-						//最近点と_polyのx座標を見て、_wallの範囲外にある場合各方向に回転させる
-						if (d_size_a < d_size_b)
-						{
-							most_cloase_d = _poly2->tri[polygon2].vertex[1];
-
-							if (most_cloase_d.x > _poly1->pos.x)
-							{
-								_poly1->cliff_dir = 1;
-							}
-						}
-						if (d_size_a > d_size_b)
-						{
-							most_cloase_d = _poly2->tri[polygon2].vertex[2];
-							if (most_cloase_d.x < _poly1->pos.x)
-							{
-								_poly1->cliff_dir = 2;
-							}
-						}
-					}
 				}
 
 			}

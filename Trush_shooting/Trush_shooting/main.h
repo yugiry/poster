@@ -23,7 +23,10 @@ constexpr auto WINDOW_HEIGHT = 800;	//ウィンドウ縦幅
 constexpr auto HALF = 2;
 constexpr auto THREE = 3;
 
-extern int G_SCORE;//グローバルスコア
+//グローバルスコア
+extern int G_SCORE;
+//グローバル移動変数
+extern bool IsMove;
 
 //2D用
  struct Point {
