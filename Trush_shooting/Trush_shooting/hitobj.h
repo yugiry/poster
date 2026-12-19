@@ -10,8 +10,11 @@ public:
 	int Action(const ObjList&, ObjList&);
 	void Draw();
 
+
 	int alive_time{ -1 };
 	float g{ 0.5f };
+	int metal_count{ 0 };
+	int paper_count{0};
 
 	int down{ 0 };
 	bool is_hit{false};//“–‚½‚Á‚½‚©‚Ç‚¤‚©

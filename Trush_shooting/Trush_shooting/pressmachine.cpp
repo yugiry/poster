@@ -5,17 +5,16 @@
 #include "scrap.h"
 #include "wall.h"
 
-CPressmachine::CPressmachine(CWall& _wall)
+CPressmachine::CPressmachine(CWall* _wall)
 {
 	img = LoadGraph("image\\Pressmacine.png");
 	pos.x = 0;
 	pos.y = 100;
-	//wall_obj& _wall;
 	ImgWidth = 250;
 	ImgHeight = 20;
-
+	wall_obj = _wall;
 	Top.x = Bottom.x = 0;
-	Top.y = 400; Bottom.y = WINDOW_HEIGHT-ImgHeight;
+	Top.y = 500; Bottom.y = WINDOW_HEIGHT-ImgHeight;
 
 	Thit_Size.x = 250; Thit_Size.y = 20;
 	Bhit_Size.x = 250; Bhit_Size.y = 20;
@@ -24,6 +23,16 @@ CPressmachine::CPressmachine(CWall& _wall)
 
 int CPressmachine::Action(const ObjList& base,ObjList& add_base)
 {
+	if (pos.y < 100)
+	{
+		//‰Šú‰»
+		can_press = true;
+		reverse = false;
+		bottom_hit = false;
+		press_start = false;
+		pos.y = 100;
+	}
+
 	//ƒvƒŒƒX‹@‚ð‰º‚°‚é
 	if (CheckHitKey(KEY_INPUT_I) && !press_start && can_press)
 	{
@@ -85,17 +94,7 @@ int CPressmachine::Action(const ObjList& base,ObjList& add_base)
 			vec.y = speed / 2;
 		}
 	}
-
-	if (reverse && pos.y <= 100)
-	{
-		can_press = false;
-		reverse = false;
-		bottom_hit = false;
-		press_start = false;
-		pos.y = 100;
-	}
-
-	if (reverse && pos.y < 300 && pos.y > WINDOW_WIDTH - 100)
+	if (reverse && pos.y > 300 && pos.y < WINDOW_WIDTH - 100)
 	{
 		floor_delete = true;
 	}

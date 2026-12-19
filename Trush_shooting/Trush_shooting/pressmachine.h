@@ -4,7 +4,7 @@
 class CPressmachine :public BaseVector
 {
 public:
-	CPressmachine(CWall&);
+	CPressmachine(CWall*);
 
 	int Action(const ObjList&,ObjList&);
 	void Draw();

@@ -7,7 +7,7 @@ CScrap::CScrap(Point p)
 	pos = p;
 
 	ImgWidth = 230;
-	ImgHeight = 40;
+	ImgHeight = 80;
 
 	ID = (int)ObjID::SCRAP;
 
@@ -29,12 +29,30 @@ int CScrap::Action(const ObjList& base, ObjList& add_base)
 					pos.y = (*i)->pos.y - ImgHeight;
 				}
 			}
+			if (HitCheck_Box(this, (*i).get()))
+			{
+				if ((*i)->ID == (int)ObjID::BURNABLE || (*i)->ID == (int)ObjID::CRUMB || (*i)->ID == (int)ObjID::PLASTIC)
+				{
+					if ((*i)->ID == (int)ObjID::BURNABLE)
+						paper_count++;
+					else if ((*i)->ID == (int)ObjID::CRUMB)
+						metal_count++;
+					//ƒSƒ~‚ÌÁ‹Ž
+					(*i)->FLAG = false;
+				}
+			}
 		}
 	}
 
 	pos.x += vec.x;
 	pos.y += vec.y;
 
+	if (pos.y > WINDOW_HEIGHT)
+	{
+		G_SCORE += (metal_count * 10) + (paper_count * -5);
+		FLAG = false;
+	}
+		
 	return 0;
 }
 

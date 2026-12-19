@@ -418,7 +418,7 @@ void HitChecker::HitCheck_PP_Axis(BaseVector* _poly1, BaseVector* _poly2)
 	//DrawFormatString(0, 120, 0xffffff, "Tork : %f", _poly1->tork);//トルク量表示
 	//DrawFormatString(0, 140, 0xffffff, "isCliff : %d", _poly1->cliff_dir);//トルク量表示
 
-	DrawCircle(contact.x, contact.y, 6, 0x00ff00, true);
+	//DrawCircle(contact.x, contact.y, 6, 0x00ff00, true);
 
 	//角度を0から360の範囲に設定
 	if (_poly1->angle < 0)

@@ -88,7 +88,8 @@ int CHitobj::Action(const ObjList& base,ObjList& add_base)
 			{
 				if ((*i)->ID == (int)ObjID::BURNABLE || (*i)->ID == (int)ObjID::CRUMB || (*i)->ID == (int)ObjID::PLASTIC)
 				{
-					(*i)->FLAG = false;
+					//ƒSƒ~‚ÌÁ‹Ž
+					//(*i)->FLAG = false;
 				}
 			}
 		}
@@ -104,5 +105,5 @@ int CHitobj::Action(const ObjList& base,ObjList& add_base)
 
 void CHitobj::Draw()
 {
-	DrawBox(pos.x, pos.y, pos.x + ImgWidth, pos.y + ImgHeight, GetColor(255, 255, 0), true);
+	//DrawBox(pos.x, pos.y, pos.x + ImgWidth, pos.y + ImgHeight, GetColor(255, 255, 0), true);
 }

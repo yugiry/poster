@@ -24,12 +24,12 @@ bool IsMove = false;
 
 //コンストラクタ
 CGame::CGame(CManager* p) :CScene(p){
-
+	G_SCORE = 0;//初期化
 	//アーム生成
 	base.push_back(make_unique<CCrane>());
 
 
-	Point pos; int w, h;
+	Point pos{ 0,0 }; int w{ 0 }, h{0};
 	//壁生成
 	CWall* press_wall{ nullptr };
 	{
@@ -134,11 +134,11 @@ int CGame::UpDate(){
 	//オブジェクトのソート処理(クイックソート)指定したインデックス間
 	ObjSort_Quick(base, 0, base.size() - 1);
 
-	if (CheckHitKey(KEY_INPUT_Y) || G_SCORE < -100) {
+	if (CheckHitKey(KEY_INPUT_Y) || G_SCORE < -50) {
 		manager->Scene_Change(make_unique<CResult>(manager,false));
 		return 0;
 	}
-	if (CheckHitKey(KEY_INPUT_T) || G_SCORE > 100) {
+	if (CheckHitKey(KEY_INPUT_T) || G_SCORE > 50) {
 		manager->Scene_Change(make_unique<CResult>(manager, true));
 		return 0;
 	}
@@ -149,7 +149,7 @@ int CGame::UpDate(){
 void CGame::Draw()
 {
 	//オブジェクト個数
-	DrawFormatString(0, 0, GetColor(255, 255, 255), "Object_Count = %d", base.size());
+	//DrawFormatString(0, 0, GetColor(255, 255, 255), "Object_Count = %d", base.size());
 	
 	for (auto& obj : base) obj->Draw();
 }
