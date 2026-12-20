@@ -19,7 +19,7 @@ int CTitle::UpDate() {
 
 void CTitle::Draw() {
 	DrawGraph(0, 0, image, false);
-	SetFontSize(64);
-	DrawString(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2, "Push To ENTER", 0x000000);
+	SetFontSize(48);
+	DrawString(280, 570, "Push To ENTER", 0xffff00);
 	SetFontSize(16);
 }
